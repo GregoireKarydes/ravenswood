@@ -278,7 +278,7 @@ footer{position:relative;z-index:2;text-align:center;font-size:12px;opacity:.5;p
       </div>
     </div>
   </div></div>
-  <p class="intro-hint">Touchez le sceau pour le briser<small>montez le son · tournez-vous avec votre téléphone</small></p>
+  <p class="intro-hint">Touchez le sceau pour le briser<small>— montez le son —</small></p>
 </div>
 
 <!-- ======== HUD ======== -->
@@ -665,12 +665,10 @@ function askMotion() {
   if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function")
     DeviceOrientationEvent.requestPermission().then(r => { if (r === "granted") addEventListener("deviceorientation", onOrient); }).catch(() => {});
 }
-addEventListener("deviceorientation", onOrient);
-addEventListener("pointermove", e => { if (e.pointerType === "mouse" && !gyro) { const x = e.clientX / innerWidth * 2 - 1, y = e.clientY / innerHeight * 2 - 1; Look.yaw = -x * .45; Look.pitch = -y * .2; cssTilt(x, y); } }, { passive: true });
+/* regard libre désactivé : la caméra suit seulement le chemin */
+if (false) addEventListener("pointermove", e => { if (e.pointerType === "mouse" && !gyro) { const x = e.clientX / innerWidth * 2 - 1, y = e.clientY / innerHeight * 2 - 1; Look.yaw = -x * .45; Look.pitch = -y * .2; cssTilt(x, y); } }, { passive: true });
 let tx0 = null;
-addEventListener("touchstart", e => { tx0 = e.touches[0].clientX; }, { passive: true });
-addEventListener("touchmove", e => { if (tx0 == null) return; const x = e.touches[0].clientX; Look.drag = Math.max(-1.2, Math.min(1.2, Look.drag + (x - tx0) * .006)); tx0 = x; }, { passive: true });
-addEventListener("touchend", () => { tx0 = null; }, { passive: true });
+
 
 /* ===================== Le parcours : segments de scroll ===================== */
 let SEG = [];
@@ -707,7 +705,7 @@ const intro = document.getElementById("intro"), env = document.getElementById("e
 let opened = false;
 function openLetter() {
   if (opened) return; opened = true;
-  Sound.start(); askMotion();
+  Sound.start();
   seal.classList.add("shake");
   setTimeout(() => { seal.classList.add("broken"); Sound.crack(); if (navigator.vibrate) navigator.vibrate([30, 40, 60]); }, 300);
   setTimeout(() => env.classList.add("open"), 800);
@@ -1141,8 +1139,8 @@ function initWorld() {
     // le promeneur regarde autour de lui (gyroscope / doigt / souris) + respiration
     const L = (typeof Look !== "undefined") ? Look : { yaw: 0, pitch: 0, drag: 0 };
     L.drag *= Math.pow(.25, dt);
-    yawS += ((L.yaw + L.drag + Math.sin(t * .23) * .05) - yawS) * Math.min(1, dt * 4);
-    pitchS += ((L.pitch + Math.sin(t * .31) * .02) - pitchS) * Math.min(1, dt * 4);
+    yawS = 0;
+    pitchS = 0;
     want.applyAxisAngle(Y, yawS); want.y += pitchS; want.normalize();
 
     const k = 1 - Math.exp(-dt * (open ? 2.6 : .5));
@@ -1153,9 +1151,8 @@ function initWorld() {
     const walking = Math.min(1, speed / 1.2);
     phase += moved * 3.3;
     const n = Math.floor(phase / Math.PI); if (n > stepN) { stepN = n; if (walking > .25 && open) (typeof Sound !== "undefined") && Sound.step(Math.min(1, walking)); }
-    camera.position.copy(camPos); camera.position.y += Math.abs(Math.sin(phase)) * .07 * walking; camera.position.x += Math.sin(phase * .5) * .03 * walking;
+    camera.position.copy(camPos); camera.position.y += Math.abs(Math.sin(phase)) * .07 * walking; 
     camera.lookAt(camera.position.clone().add(lookDir));
-    camera.rotation.z += Math.sin(phase * .5) * .006 * walking;
 
     // lanterne tenue à la main
     const right = new THREE.Vector3().crossVectors(lookDir, Y).normalize();
