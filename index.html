@@ -873,16 +873,16 @@ function initWorld() {
 
   /* ---------- Le chemin du promeneur ---------- */
   const V = (x, z, y = 1.7) => new THREE.Vector3(x, y, z);
-  const P = [V(0, 84), V(0, 76.5), V(1.5, 62), V(2.2, 50.6), V(3, 40), V(.6, 30.8), V(-1, 22), V(2.2, 17.6), V(5.8, 9.5), V(3.4, 5.8), V(6.4, 12.8), V(0, 20.5)];
+  const P = [V(0, 84), V(0, 76.5), V(1.5, 62), V(2.2, 50.6), V(3, 40), V(.6, 30.8), V(-1, 22), V(2.2, 17.6), V(3.6, 15.9), V(4.6, 13.6)];
   const path = new THREE.CatmullRomCurve3(P, false, "centripetal");
-  const ST_IDX = [0, 1, 3, 5, 7, 9, 11], SU = ST_IDX.map(i => i / (P.length - 1));
+  const ST_IDX = [0, 1, 3, 5, 7, 8, 9], SU = ST_IDX.map(i => i / (P.length - 1));
   const LOOK = [V(0, 40, 5.5), V(0, 68.2, 4.4), V(7.2, 49.4, 1.9), V(-6.3, 30.6, 3.1), V(0, 9.5, .9), V(2.2, 3.4, 1.15), V(0, 1.6, 7.8)];
 
   // sol & rue pavée
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), M({ color: 0x1a1012, roughness: 1 })); ground.rotation.x = -Math.PI / 2; scene.add(ground);
   { const N = 160, pos = [], uv = [], idx = [], W = 3.2; let len = 0, prev = null;
     for (let i = 0; i <= N; i++) {
-      const u = i / N * (7 / 11), p = path.getPoint(u), tng = path.getTangent(u); tng.y = 0; tng.normalize();
+      const u = i / N * (7 / 9), p = path.getPoint(u), tng = path.getTangent(u); tng.y = 0; tng.normalize();
       const n = new THREE.Vector3(-tng.z, 0, tng.x); if (prev) len += p.distanceTo(prev); prev = p;
       pos.push(p.x + n.x * W, .02, p.z + n.z * W, p.x - n.x * W, .02, p.z - n.z * W); uv.push(0, len / 6.4, 1, len / 6.4);
       if (i < N) { const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
@@ -1011,7 +1011,7 @@ function initWorld() {
 
   /* ---------- Le village ---------- */
   const R = rand(11), houses = [], samples = [];
-  for (let i = 0; i <= 200; i++) samples.push(path.getPoint(i / 200 * (7 / 11)));
+  for (let i = 0; i <= 200; i++) samples.push(path.getPoint(i / 200 * (7 / 9)));
   const clear = [[0, 9.5, 12.5], [0, 0, 5], [7.2, 49.4, 3], [-9.4, 30.6, 5.5], [0, 68.2, 4.5], [-7.5, 14, 3]];
   const okSpot = (x, z, s, corridor) => {
     if (clear.some(([cx, cz, r]) => Math.hypot(x - cx, z - cz) < r + s * .5)) return false;
@@ -1020,7 +1020,7 @@ function initWorld() {
   };
   // maisons qui bordent la rue
   for (let i = 4; i < 200; i += 3) {
-    const u = i / 200 * (7 / 11), p = path.getPoint(u), tg = path.getTangent(u); const n = new THREE.Vector3(-tg.z, 0, tg.x).normalize();
+    const u = i / 200 * (7 / 9), p = path.getPoint(u), tg = path.getTangent(u); const n = new THREE.Vector3(-tg.z, 0, tg.x).normalize();
     for (const side of [1, -1]) {
       const w = 3 + R() * 2.5, d = 3 + R() * 2.2, h = 3 + R() * 3.5, off = 3.6 + d / 2 + R() * 1.2;
       const x = p.x + n.x * off * side, z = p.z + n.z * off * side;
@@ -1059,7 +1059,7 @@ function initWorld() {
   // réverbères le long de la rue
   const lampTex = glowTex("rgba(255,200,120,1)", "rgba(255,130,40,0)"), lamps = [];
   for (let i = 10; i < 200; i += 22) {
-    const u = i / 200 * (7 / 11), p = path.getPoint(u), tg = path.getTangent(u), n = new THREE.Vector3(-tg.z, 0, tg.x).normalize(), side = (i / 22 | 0) % 2 ? 1 : -1;
+    const u = i / 200 * (7 / 9), p = path.getPoint(u), tg = path.getTangent(u), n = new THREE.Vector3(-tg.z, 0, tg.x).normalize(), side = (i / 22 | 0) % 2 ? 1 : -1;
     const x = p.x + n.x * 3.4 * side, z = p.z + n.z * 3.4 * side;
     box(.12, 3.2, .12, darkM, x, 1.6, z); box(.35, .45, .35, darkM, x, 3.35, z);
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: lampTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); s.scale.set(2.2, 2.2, 1); s.position.set(x, 3.3, z); scene.add(s); lamps.push(s);
@@ -1134,7 +1134,9 @@ function initWorld() {
     const dFrom = dirTo(LOOK[J.from], tgt), dTo = dirTo(LOOK[J.to], tgt);
     const ahead = path.getPoint(Math.min(1, u + .02)); ahead.y = 1.55;
     const dAhead = ahead.distanceTo(tgt) > .05 ? dirTo(ahead, tgt) : dTo;
-    let a = J.stay ? 1 : 1 - sm(J.t / .3), c = J.stay ? 0 : sm((J.t - .7) / .3), b = Math.max(0, 1 - a - c);
+    // trajet court : le regard pivote doucement d'un point d'intérêt à l'autre, sans regarder ailleurs
+    const shortWalk = !J.stay && P[ST_IDX[J.from]].distanceTo(P[ST_IDX[J.to]]) < 10;
+    let a = J.stay ? 1 : shortWalk ? 1 - sm(J.t) : 1 - sm(J.t / .3), c = J.stay ? 0 : shortWalk ? sm(J.t) : sm((J.t - .7) / .3), b = Math.max(0, 1 - a - c);
     want.set(0, 0, 0).addScaledVector(dFrom, a).addScaledVector(dAhead, b).addScaledVector(dTo, c).normalize();
     // le promeneur regarde autour de lui (gyroscope / doigt / souris) + respiration
     const L = (typeof Look !== "undefined") ? Look : { yaw: 0, pitch: 0, drag: 0 };
