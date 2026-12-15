@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>La nuit est fixée · Mercredi 30 décembre · Ravenswood Bluff</title>
-<meta name="description" content="Le Conteur a tranché : mercredi 30 décembre, 20h. Bloquez la nuit et voyez ce qui manque au banquet.">
+<meta name="description" content="Le Conteur a tranché : mercredi 30 décembre, 20h. Le banquet se dresse, les rôles attendent.">
 <meta name="theme-color" content="#07060a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="🔔 La nuit est fixée : mercredi 30 décembre">
-<meta property="og:description" content="Le Conteur a tranché. Bloquez la nuit… et regardez ce qui manque au banquet.">
+<meta property="og:description" content="Le Conteur a tranché. Le banquet se dresse… et les rôles attendent leurs âmes.">
 <meta property="og:image" content="https://gregoirekarydes.github.io/ravenswood/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -67,7 +67,7 @@ h2 em{font-style:normal;color:var(--blood3)}
 .moon{position:absolute;left:50%;top:5svh;width:min(42vw,220px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
   background:radial-gradient(circle at 38% 35%,#ffd3c4 0%,#e0604f 35%,#9a1622 70%,#5b0710 100%);box-shadow:0 0 60px 10px rgba(220,40,50,.45),0 0 180px 50px rgba(160,10,30,.3);animation:pulse 6s ease-in-out infinite}
 @keyframes pulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18)}}
-.decree{position:relative;z-index:3;margin:16svh auto 0;width:min(92vw,520px);color:var(--ink);border-radius:4px;padding:38px 26px 30px;box-shadow:0 30px 80px rgba(0,0,0,.8),inset 0 0 70px rgba(110,70,30,.35);
+.decree{position:relative;z-index:3;margin:6svh auto 34svh;width:min(92vw,520px);color:var(--ink);border-radius:4px;padding:38px 26px 30px;box-shadow:0 30px 80px rgba(0,0,0,.8),inset 0 0 70px rgba(110,70,30,.35);
   transform:translateY(60px) rotateX(25deg);opacity:0;transition:transform 1.6s cubic-bezier(.2,.9,.2,1) .6s,opacity 1.2s .6s}
 body.opened .decree{transform:rotate(-1deg);opacity:1}
 .decree .dk{font-family:var(--caps);letter-spacing:.3em;font-size:11px;text-transform:uppercase;opacity:.7}
@@ -94,35 +94,71 @@ body.opened .decree .bigseal{transform:rotate(-8deg);opacity:1}
 @keyframes glow{0%,100%{box-shadow:0 10px 30px rgba(193,18,31,.4)}50%{box-shadow:0 10px 50px rgba(255,40,50,.8)}}
 .btn.ghost{border:1.5px solid rgba(201,162,74,.55);color:var(--gold2);background:rgba(10,6,8,.6)}
 
-/* Banquet */
+/* Banquet : la chronique des corbeaux */
 .spy{text-align:center;font-style:italic;color:#ecd8b8;max-width:34ch;margin:0 auto 1.8em}
-.shelves{display:grid;gap:16px}
-.shelf{position:relative;border-radius:14px;padding:20px 18px 18px;background:linear-gradient(180deg,rgba(30,18,22,.95),rgba(10,6,9,.96));border:1px solid rgba(201,162,74,.28);box-shadow:0 20px 44px rgba(0,0,0,.6);overflow:hidden}
-.shelf .top{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
-.shelf .top h3{flex:1 1 55%}
-.shelf .ico{font-size:30px;line-height:1;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
-.shelf h3{font-family:var(--deco);font-size:clamp(19px,5.4vw,24px);line-height:1.1;color:#f3e3c8}
-.shelf .tag{margin-left:auto;font-family:var(--caps);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:999px;white-space:nowrap}
-.gauge{height:12px;border-radius:999px;background:rgba(255,255,255,.07);margin:14px 0 10px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
-.gauge i{display:block;height:100%;width:0;border-radius:999px;transition:width 1.6s cubic-bezier(.2,.8,.2,1) .3s}
-.shelf.in .gauge i{width:var(--w)}
-.shelf .verdict{font-style:italic;font-size:.95em}
-.shelf .items{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.shelf .items span{font-size:.82em;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
-.shelf .ideas{margin-top:10px;font-size:.88em;opacity:.85}
-.shelf.full{border-color:rgba(210,49,64,.5)}
-.shelf.full .tag{background:rgba(193,18,31,.25);color:#ff9aa2;border:1px solid rgba(255,80,90,.4)}
-.shelf.full .gauge i{background:linear-gradient(90deg,#c1121f,#ff2a3a);box-shadow:0 0 14px rgba(255,40,50,.6)}
-.shelf.ok .tag{background:rgba(201,162,74,.18);color:var(--gold2);border:1px solid rgba(201,162,74,.4)}
-.shelf.ok .gauge i{background:linear-gradient(90deg,#9a7a2a,#f0d58c)}
-.shelf.need{border-color:rgba(120,200,120,.45);animation:need 2.4s ease-in-out infinite}
-@keyframes need{0%,100%{box-shadow:0 20px 44px rgba(0,0,0,.6)}50%{box-shadow:0 20px 44px rgba(0,0,0,.6),0 0 34px rgba(110,220,120,.3)}}
-.shelf.need .tag{background:rgba(80,180,90,.2);color:#a8f0b0;border:1px solid rgba(120,220,130,.45)}
-.shelf.need .gauge i{background:linear-gradient(90deg,#3a8a40,#8fe08f)}
-.call{margin-top:2em;color:var(--ink);border-radius:6px;padding:24px 22px;box-shadow:0 24px 60px rgba(0,0,0,.7),inset 0 0 60px rgba(110,70,30,.35);transform:rotate(.6deg)}
-.call h3{font-family:var(--deco);color:var(--blood);font-size:clamp(19px,5.2vw,24px);margin-bottom:.4em}
-.call p{margin-bottom:.6em}
-.call p:last-child{margin-bottom:0}
+.chron{border-radius:14px;padding:6px 18px 18px;background:linear-gradient(180deg,rgba(30,18,22,.95),rgba(10,6,9,.96));border:1px solid rgba(201,162,74,.28);box-shadow:0 20px 44px rgba(0,0,0,.6)}
+.row{display:grid;grid-template-columns:40px 1fr auto;gap:2px 12px;padding:16px 0;border-top:1px solid rgba(201,162,74,.16);align-items:center}
+.row:first-child{border-top:0}
+.row .ico{font-size:28px;line-height:1}
+.row h3{font-family:var(--deco);font-size:clamp(16px,4.6vw,19px);color:#f3e3c8;line-height:1.15}
+.row .n{font-family:var(--deco);font-weight:900;font-size:24px;color:var(--gold2);min-width:1.2em;text-align:right}
+.row .v{grid-column:2 / 4;font-style:italic;font-size:.92em;opacity:.9;margin-top:4px}
+.row .items{grid-column:2 / 4;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.row .items span{font-size:.8em;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.row.odd{margin:8px -8px 0;padding:16px 8px;border:1px dashed rgba(255,120,200,.5);border-radius:12px;background:rgba(255,80,180,.06);animation:odd 3s ease-in-out infinite}
+.row.odd + .row{border-top:0}
+.row.odd .n{color:#ff9ad6}
+.row.odd .items span{border-color:rgba(255,140,210,.5);color:#ffc4e6}
+.row.odd .ico{animation:wob 2.2s ease-in-out infinite}
+@keyframes odd{0%,100%{box-shadow:0 0 0 rgba(255,80,180,0)}50%{box-shadow:0 0 26px rgba(255,80,180,.28)}}
+@keyframes wob{0%,100%{transform:rotate(0)}30%{transform:rotate(-12deg)}60%{transform:rotate(10deg)}}
+.chron .note{font-style:italic;font-size:.92em;opacity:.85;margin-top:4px;padding-top:14px;border-top:1px solid rgba(201,162,74,.16)}
+
+/* Les rôles : cartes à retourner */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -4px 8px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:9px 14px;border-radius:999px;font-family:var(--caps);font-size:12px;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(201,162,74,.35);color:#d9c6a3;background:rgba(10,6,8,.6);transition:.3s}
+.tab b{font-family:var(--deco);margin-left:6px;opacity:.7}
+.tab.on{color:#fff;border-color:transparent}
+.tab.on.good{background:linear-gradient(180deg,#2f5ea8,#16305e)}.tab.on.out{background:linear-gradient(180deg,#2a7a6e,#123e38)}
+.tab.on.min{background:linear-gradient(180deg,#b0182a,#5a0610)}.tab.on.dem{background:linear-gradient(180deg,#7a0010,#2a0004);box-shadow:0 0 18px rgba(255,40,50,.5)}
+.kind{font-style:italic;text-align:center;opacity:.85;font-size:.95em;margin:4px 0 14px;min-height:1.4em}
+.hint{text-align:center;font-family:var(--caps);font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);opacity:.75;margin-bottom:12px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:560px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{perspective:900px;aspect-ratio:3/4;cursor:pointer;animation:dealIn .6s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes dealIn{from{opacity:0;transform:translateY(30px) rotate(-6deg) scale(.9)}to{opacity:1;transform:none}}
+.card-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.4,1)}
+.card.on .card-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px 10px}
+.face.front{background:radial-gradient(circle at 50% 35%,#2a1418,#0e0709 75%);border:1.5px solid rgba(201,162,74,.6);box-shadow:0 14px 30px rgba(0,0,0,.6),inset 0 0 0 4px #0e0709,inset 0 0 0 5px rgba(201,162,74,.3)}
+.tok{width:64%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;margin-bottom:10px;position:relative;
+  background:radial-gradient(circle at 40% 35%,#f8eed6,#d8c49a 70%,#b29466);box-shadow:inset 0 -5px 12px rgba(0,0,0,.25),0 6px 14px rgba(0,0,0,.5)}
+.tok::before{content:"";position:absolute;inset:7%;border-radius:50%;border:2px solid currentColor;opacity:.55}
+.tok b{font-family:var(--deco);font-weight:900;font-size:clamp(30px,9vw,40px);line-height:1}
+.face.front .nm{font-family:var(--deco);font-weight:700;font-size:clamp(14px,4vw,17px);color:#f3e3c8;line-height:1.15}
+.face.front .tm{font-family:var(--caps);font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin-top:5px}
+.face.back{transform:rotateY(180deg);color:var(--ink);box-shadow:0 14px 30px rgba(0,0,0,.6)}
+.face.back .nm{font-family:var(--deco);font-weight:700;font-size:clamp(14px,4vw,17px);line-height:1.1;margin-bottom:8px}
+.face.back p{font-size:clamp(13px,3.6vw,15px);line-height:1.35}
+.card.good .tok,.card.good .tm,.card.good .face.back .nm{color:#2a4f8a}
+.card.out .tok,.card.out .tm,.card.out .face.back .nm{color:#1f6a5e}
+.card.min .tok,.card.min .tm,.card.min .face.back .nm{color:#a0101e}
+.card.dem .tok,.card.dem .tm,.card.dem .face.back .nm{color:#7a0010}
+.card.dem .face.front{border-color:rgba(255,60,70,.7);animation:demon 2.4s ease-in-out infinite}
+@keyframes demon{0%,100%{box-shadow:0 14px 30px rgba(0,0,0,.6),0 0 0 rgba(255,40,50,0)}50%{box-shadow:0 14px 30px rgba(0,0,0,.6),0 0 30px rgba(255,40,50,.55)}}
+.card.dem{grid-column:1 / -1;justify-self:center;width:min(60%,230px)}
+.src{font-size:.8em;opacity:.6;font-style:italic;text-align:center;margin-top:16px}
+
+/* Décor : silhouette de la tour et brume */
+.tower{position:absolute;left:50%;bottom:0;width:min(120vw,700px);transform:translateX(-50%);pointer-events:none;z-index:1}
+.mist{position:absolute;left:-30%;right:-30%;bottom:0;height:40%;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 30% 80%,rgba(140,90,110,.28),transparent 60%),radial-gradient(ellipse at 75% 90%,rgba(140,90,110,.22),transparent 55%);filter:blur(10px);animation:mist 22s ease-in-out infinite alternate}
+@keyframes mist{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
+.crow{position:absolute;width:30px;height:12px;top:18svh;left:-50px;z-index:1;animation:fly 18s linear infinite}
+.crow svg{width:100%;height:100%;fill:#000;animation:flap .45s ease-in-out infinite alternate}
+.crow.c2{top:26svh;animation-duration:24s;animation-delay:6s;transform:scale(.7)}
+@keyframes fly{from{left:-50px}to{left:110vw}}
+@keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(-.4)}}
 
 /* Rappels */
 .info{display:grid;grid-template-columns:40px 1fr;gap:4px 12px;padding:13px 0;border-top:1px solid rgba(201,162,74,.2)}
@@ -159,6 +195,17 @@ body.opened #soundBtn{opacity:1}
   <section class="hero">
     <div class="sky"></div>
     <div class="moon"></div>
+    <div class="crow"><svg viewBox="0 0 34 14"><path d="M0 4 Q8 0 17 9 Q26 0 34 4 Q26 3 17 13 Q8 3 0 4Z"/></svg></div>
+    <div class="crow c2"><svg viewBox="0 0 34 14"><path d="M0 4 Q8 0 17 9 Q26 0 34 4 Q26 3 17 13 Q8 3 0 4Z"/></svg></div>
+    <svg class="tower" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <defs><radialGradient id="cg"><stop offset="0" stop-color="#ffe2b0"/><stop offset=".6" stop-color="#f0a85a"/><stop offset="1" stop-color="#7a3a12"/></radialGradient></defs>
+      <g fill="#120a0e"><path d="M0 300V200l40-40 40 40v-20h30v-30l45-45 45 45v150h40V190l35-35 35 35v110z"/><path d="M520 300V190l40-45 40 45v-20h35v-35l40-40 40 40v50l35-30 35 30v95z"/></g>
+      <g fill="#08050a"><path d="M362 300V120h76v180z"/><path d="M354 120h92v-10h-92z"/><path d="M366 110V60h68v50z"/><path d="M360 62L400 0l40 62z"/></g>
+      <circle cx="400" cy="150" r="22" fill="url(#cg)" stroke="#3a2210" stroke-width="3"/>
+      <path d="M400 150V134M400 150l-2-12" stroke="#2a1206" stroke-width="2.5" stroke-linecap="round"/>
+      <g fill="#ffa24a"><rect x="394" y="200" width="12" height="18" rx="6"/><rect x="60" y="230" width="10" height="14"/><rect x="215" y="220" width="10" height="14"/><rect x="600" y="215" width="10" height="14"/><rect x="700" y="235" width="10" height="14"/></g>
+    </svg>
+    <div class="mist"></div>
     <article class="decree paper">
       <p class="dk">Par décret du Conteur de Ravenswood Bluff</p>
       <h1>La nuit est fixée</h1>
@@ -188,14 +235,22 @@ body.opened #soundBtn{opacity:1}
   <!-- Le banquet -->
   <section>
     <p class="chap reveal">Chapitre V · Le banquet</p>
-    <h2 class="reveal">Ce que portent<br>vos <em>paniers</em></h2>
-    <p class="spy reveal">Cette nuit, les corbeaux du Conteur ont fouillé vos paniers. Leur rapport est formel&nbsp;: le village <strong>croule sous le sucre</strong>… et meurt de faim côté salé.</p>
-    <div class="shelves" id="shelves"></div>
-    <div class="call paper reveal">
-      <h3>Le Conteur vous implore</h3>
-      <p>Si votre panier contient un dessert, sachez qu'il en attend déjà <strong class="js-dessertcount"></strong>. Le Démon lui-même commence à avoir des caries.</p>
-      <p>Changez de camp tant qu'il est temps&nbsp;: <strong>quiches, cakes salés, tartinades, charcuterie, fromages, chips</strong>… Les âmes affamées votent mal, et elles votent souvent pour vous.</p>
-      <p><em>Vous changez votre contribution&nbsp;? Dites-le dans la conversation, le Conteur mettra le registre à jour.</em></p>
+    <h2 class="reveal">La table<br>se <em>dresse</em></h2>
+    <p class="spy reveal">Sur la place, une longue table attend sous les lanternes. Chaque nuit, les corbeaux du Conteur viennent y inventorier les promesses des villageois. Voici leur dernier rapport…</p>
+    <div class="chron reveal" id="chron"></div>
+  </section>
+
+  <!-- Les rôles -->
+  <section>
+    <p class="chap reveal">Chapitre VI · Les âmes du village</p>
+    <h2 class="reveal">Apprenez<br>les <em>rôles</em></h2>
+    <p class="spy reveal">Pour une première nuit, le Conteur a choisi le scénario des débutants&nbsp;: <strong>Trouble Brewing</strong>. Chacun tirera un rôle en secret le soir venu, et une fiche récapitulative attendra sur chaque chaise. Pour ceux qui veulent s'y préparer…</p>
+    <div class="reveal">
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <p class="kind" id="kind"></p>
+      <p class="hint">Touchez une carte pour la retourner</p>
+      <div class="cards" id="cards"></div>
+      <p class="src">Noms des rôles tirés de la traduction française du jeu. La boîte VF peut en nommer quelques-uns autrement.</p>
     </div>
   </section>
 
@@ -249,25 +304,20 @@ const CONFIG = {
   tenue:     "Facultative, mais capes, chandeliers et airs coupables sont les bienvenus.",
   annulation:"Prévenez le Conteur au plus vite dans la conversation : une chaise vide se remplace mal, et le Démon adore les places libres.",
 
-  // ── Le banquet : mets à jour au fil des réponses ──
-  // etat : "full" (trop), "ok" (suffisant), "need" (il en manque)
-  // jauge : remplissage de la barre en % (au-delà de 100 = déborde)
+  // ── Le banquet : mets à jour au fil des messages ──
   banquet: [
-    { ico: "🍰", nom: "Les douceurs", etat: "full", jauge: 100, tag: "Débordement",
-      verdict: "Cinq desserts annoncés. Le village pourrait survivre une semaine à la panna cotta.",
-      items: ["Panna cotta", "Panna cotta (oui, une deuxième)", "Dessert fait maison", "Un dessert", "Un dessert empoisonné"] },
-    { ico: "🍷", nom: "Les breuvages", etat: "ok", jauge: 70, tag: "Bien garni",
-      verdict: "Les tonneaux se remplissent. Un village qui ment toute la nuit a toujours soif, cela dit.",
-      items: ["Bouteille de vin", "Bouteille ou bières", "Une bouteille", "Une bouteille"] },
-    { ico: "🧀", nom: "Les mets salés", etat: "need", jauge: 25, tag: "Le village a faim",
-      verdict: "Deux plats seulement pour tout Ravenswood. C'est ici que le Conteur a besoin de vous.",
-      items: ["Un plat", "Un plat"],
-      idees: "Idées : quiches, cakes salés, tartinades, charcuterie, plateau de fromages, chips & gressins, feuilletés…" },
-    { ico: "🥤", nom: "Les breuvages sans alcool", etat: "need", jauge: 5, tag: "Personne",
-      verdict: "Les fantômes et les conducteurs boivent aussi. Pour l'instant, ils boiront l'eau du puits… celle qui a le goût du fer.",
-      items: [],
-      idees: "Idées : jus, sodas, eau pétillante, sirops, bière sans alcool…" }
-  ]
+    { ico: "🍰", nom: "Les douceurs", items: ["Panna cotta", "Panna cotta (une seconde, par précaution)", "Dessert fait maison", "Un dessert", "Un dessert empoisonné"],
+      verdict: "Les desserts s'empilent comme des aveux. On murmure que le Démon n'a jamais su résister au sucre." },
+    { ico: "🍷", nom: "Les breuvages", items: ["Bouteille de vin", "Bouteille ou bières", "Une bouteille", "Une bouteille"],
+      verdict: "Assez de vin pour délier les langues… et faire avouer n'importe qui." },
+    { ico: "🥧", nom: "Les mets salés", items: ["Un plat", "Un plat"],
+      verdict: "Deux plats fument au bout de la table. Ils ont l'air bien seuls sous les lanternes." },
+    { ico: "🫖", nom: "Les breuvages sans alcool", items: [],
+      verdict: "Le puits reste la seule source. Son eau a toujours ce petit goût de fer." },
+    { ico: "📦", nom: "Objet non identifié", odd: true, items: ["Mon sexe dans un tupperware"],
+      verdict: "Déposé à la nuit tombée, couvercle bien fermé. Le Conteur a ordonné qu'on ne l'ouvre sous aucun prétexte avant minuit. Les paris sont ouverts sur son propriétaire." }
+  ],
+  noteBanquet: "Le chroniqueur relève que le sucre règne en maître, quand le salé et les breuvages sans alcool se font encore discrets. Mais chacun garnit son panier comme il l'entend : le Conteur, lui, mangera de tout."
 };
 
 /* ===================== Remplissage ===================== */
@@ -276,20 +326,69 @@ setTxt(".js-date", CONFIG.dateTexte); setTxt(".js-datenote", "— " + CONFIG.dat
 setTxt(".js-when", CONFIG.dateTexte + ", " + CONFIG.heureTexte); setTxt(".js-place", CONFIG.lieuNom); setTxt(".js-addr", CONFIG.adresse);
 setTxt(".js-dress", CONFIG.tenue); setTxt(".js-cancel", CONFIG.annulation);
 $("#mapBtn").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.mapsRecherche);
-const douceurs = CONFIG.banquet.find(c => c.etat === "full");
-setTxt(".js-dessertcount", douceurs ? douceurs.items.length + " comme le vôtre" : "beaucoup");
-const shelves = $("#shelves");
+// La chronique du banquet
+const chron = $("#chron");
 CONFIG.banquet.forEach(c => {
-  const el = document.createElement("div"); el.className = "shelf reveal " + c.etat; el.style.setProperty("--w", Math.min(100, c.jauge) + "%");
-  el.innerHTML = `<div class="top"><span class="ico"></span><h3></h3><span class="tag"></span></div><div class="gauge"><i></i></div><p class="verdict"></p><div class="items"></div>`;
-  el.querySelector(".ico").textContent = c.ico; el.querySelector("h3").textContent = c.nom; el.querySelector(".tag").textContent = c.tag;
-  el.querySelector(".verdict").textContent = c.verdict;
-  const it = el.querySelector(".items");
-  if (c.items.length) c.items.forEach(x => { const s = document.createElement("span"); s.textContent = x; it.append(s); });
-  else { const s = document.createElement("span"); s.textContent = "Rien pour l'instant"; s.style.opacity = ".6"; it.append(s); }
-  if (c.idees) { const p = document.createElement("p"); p.className = "ideas"; p.textContent = c.idees; el.append(p); }
-  shelves.append(el);
+  const r = document.createElement("div"); r.className = "row" + (c.odd ? " odd" : "");
+  r.innerHTML = `<span class="ico"></span><h3></h3><span class="n"></span><p class="v"></p><div class="items"></div>`;
+  r.querySelector(".ico").textContent = c.ico; r.querySelector("h3").textContent = c.nom; r.querySelector(".n").textContent = c.items.length;
+  r.querySelector(".v").textContent = c.verdict;
+  const it = r.querySelector(".items");
+  (c.items.length ? c.items : ["Rien pour l'instant"]).forEach(x => { const sp = document.createElement("span"); sp.textContent = x; if (!c.items.length) sp.style.opacity = ".6"; it.append(sp); });
+  chron.append(r);
 });
+const note = document.createElement("p"); note.className = "note"; note.textContent = CONFIG.noteBanquet; chron.append(note);
+
+// Les rôles du scénario Trouble Brewing (capacités résumées)
+const ROLES = [
+  { id: "good", nom: "Villageois", kind: "Le Bien. Chacun a un don qui aide à démasquer le Démon.", roles: [
+    ["Lavandière", "Dès la première nuit, apprend que l'un de deux joueurs désignés est un Villageois précis."],
+    ["Archiviste", "Dès la première nuit, apprend que l'un de deux joueurs est un Étranger précis… ou qu'il n'y en a aucun."],
+    ["Détective", "Dès la première nuit, apprend que l'un de deux joueurs est un Sbire précis."],
+    ["Cuisinier", "Dès la première nuit, apprend combien de paires de Méchants sont assis côte à côte."],
+    ["Empathe", "Chaque nuit, apprend combien de ses deux voisins vivants sont Méchants."],
+    ["Voyante", "Chaque nuit, désigne deux joueurs et apprend si l'un d'eux est le Démon. Un innocent peut l'égarer."],
+    ["Fossoyeur", "Chaque nuit, apprend le vrai rôle du joueur exécuté dans la journée."],
+    ["Moine", "Chaque nuit, protège un autre joueur des coups du Démon."],
+    ["Corneille", "Si elle meurt pendant la nuit, désigne un joueur et apprend son rôle."],
+    ["Immaculée", "La première fois qu'on l'accuse, si l'accusateur est un Villageois, c'est lui qui est exécuté sur-le-champ."],
+    ["Pourfendeuse", "Une fois dans la partie, en plein jour, désigne un joueur : si c'est le Démon, il meurt."],
+    ["Soldat", "Le Démon ne peut pas le tuer."],
+    ["Maire", "S'il reste trois vivants et qu'on n'exécute personne, le Bien gagne. La nuit, un autre peut mourir à sa place."] ] },
+  { id: "out", nom: "Étrangers", kind: "Le Bien aussi… mais leur rôle les dessert plus qu'il ne les aide.", roles: [
+    ["Majordome", "Chaque nuit, se choisit un maître : le lendemain, il ne peut voter que si son maître vote aussi."],
+    ["Ivrogne", "Croit être un Villageois, mais n'en a pas le pouvoir : ses informations peuvent être fausses."],
+    ["Recluse", "Peut passer pour Méchant, voire pour un Sbire ou le Démon, même une fois mort."],
+    ["Saint", "S'il est exécuté, son camp perd la partie."] ] },
+  { id: "min", nom: "Sbires", kind: "Le Mal. Ils connaissent le Démon et sèment le doute pour le protéger.", roles: [
+    ["Empoisonneur", "Chaque nuit, empoisonne un joueur : son pouvoir ne fonctionne plus jusqu'à la nuit suivante."],
+    ["Espionne", "Chaque nuit, consulte le Grimoire du Conteur. Peut passer pour une âme du Bien."],
+    ["Femme écarlate", "Si le Démon meurt alors qu'il reste au moins cinq vivants, elle prend sa place."],
+    ["Baron", "Sa présence fait entrer deux Étrangers de plus dans la partie."] ] },
+  { id: "dem", nom: "Démon", kind: "Le Mal incarné. S'il meurt, le Bien l'emporte.", roles: [
+    ["Diablotin", "Chaque nuit (sauf la première), tue un joueur. S'il se tue lui-même, l'un de ses Sbires devient le nouveau Diablotin."] ] }
+];
+const tabs = $("#tabs"), cards = $("#cards"), kind = $("#kind");
+function showGroup(g) {
+  tabs.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.id === g.id));
+  kind.textContent = g.kind; cards.innerHTML = "";
+  g.roles.forEach(([n, p], i) => {
+    const c = document.createElement("div"); c.className = "card " + g.id; c.style.animationDelay = (i * 60) + "ms";
+    c.setAttribute("role", "button"); c.tabIndex = 0;
+    c.innerHTML = `<div class="card-in"><div class="face front"><div class="tok"><b></b></div><div class="nm"></div><div class="tm"></div></div><div class="face back paper"><div class="nm"></div><p></p></div></div>`;
+    c.querySelector(".tok b").textContent = n[0]; c.querySelectorAll(".nm").forEach(e => e.textContent = n);
+    c.querySelector(".tm").textContent = ({ good: "Villageois", out: "Étranger", min: "Sbire", dem: "Démon" })[g.id]; c.querySelector(".back p").textContent = p;
+    const flip = () => { c.classList.toggle("on"); if (navigator.vibrate) navigator.vibrate(12); if (ctx && c.classList.contains("on")) chime(g.id); };
+    c.addEventListener("click", flip); c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
+    cards.append(c);
+  });
+}
+ROLES.forEach((g, i) => {
+  const t = document.createElement("button"); t.className = "tab " + g.id; t.dataset.id = g.id; t.setAttribute("role", "tab");
+  t.innerHTML = `<span></span><b></b>`; t.querySelector("span").textContent = g.nom; t.querySelector("b").textContent = g.roles.length;
+  t.addEventListener("click", () => showGroup(g)); tabs.append(t);
+});
+showGroup(ROLES[0]);
 
 /* ===================== Cloche (son généré) ===================== */
 let ctx, master, rev;
@@ -306,6 +405,12 @@ function bell(t, base = 98, vol = .55) {
     g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(a * vol * .35, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + d);
     o.connect(g); g.connect(master); g.connect(rev); o.start(t); o.stop(t + d + .1);
   });
+}
+function chime(id) {
+  if (!ctx) return; const t = ctx.currentTime, notes = (id === "min" || id === "dem") ? [62, 61, 55] : [74, 79, 86];
+  notes.forEach((m, i) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = 440 * Math.pow(2, (m - 69) / 12);
+    g.gain.setValueAtTime(.0001, t + i * .08); g.gain.exponentialRampToValueAtTime(.06, t + i * .08 + .01); g.gain.exponentialRampToValueAtTime(.0001, t + i * .08 + 1.2);
+    o.connect(g); g.connect(master); g.connect(rev); o.start(t + i * .08); o.stop(t + i * .08 + 1.3); });
 }
 function toll(n) { audioInit(); if (ctx.state === "suspended") ctx.resume(); for (let i = 0; i < n; i++) bell(ctx.currentTime + .1 + i * 2.4); }
 
