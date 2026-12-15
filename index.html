@@ -403,7 +403,7 @@ footer{position:relative;z-index:2;text-align:center;font-size:12px;opacity:.5;p
       <p class="subt">autour du cercle de chaises</p>
       <div class="info">
         <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-        <div><div class="lab">Quand</div><div class="val">Plusieurs nuits possibles — vous choisirez les vôtres en signant le registre, au pied de la tour.</div></div>
+        <div><div class="lab">Quand</div><div class="val js-quand">Plusieurs nuits possibles — vous choisirez les vôtres en signant le registre, au pied de la tour.</div></div>
       </div>
       <div class="info">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -495,7 +495,11 @@ const CONFIG = {
 
   // ── Lien de ton Google Form (le registre) ──
   googleForm: "https://docs.google.com/forms/d/e/1FAIpQLScKa6zgAKdIXGEBgN4hEEZMf0njGBQnVbGn4FtOtl69VhZHjw/viewform?usp=header",
-  nomParDefaut: "âme errante"
+  nomParDefaut: "âme errante",
+
+  // ── Nuit choisie (registre clos) : laisse "" pour revenir au formulaire ──
+  nuitChoisie: "Mercredi 30 décembre",
+  nuitChoisieLien: "30-decembre/"
 };
 
 /* Noms des lieux du parcours (affichés en haut de l'écran) */
@@ -514,6 +518,14 @@ document.getElementById("mapBtn").href = "https://www.google.com/maps/search/?ap
 if (guest) document.title = guest + ", un pli scellé vous attend";
 const formBtn = document.getElementById("formBtn");
 formBtn.href = CONFIG.googleForm;
+if (CONFIG.nuitChoisie) {
+  formBtn.href = CONFIG.nuitChoisieLien; formBtn.removeAttribute("target");
+  formBtn.textContent = "Lire la proclamation";
+  document.querySelector(".formnote").textContent = "Le registre est clos. La nuit est fixée : " + CONFIG.nuitChoisie.toLowerCase() + ".";
+  document.querySelector(".js-quand").textContent = CONFIG.nuitChoisie + " — la nuit est fixée. Le registre est clos.";
+  CONFIG.dateLimiteISO = "2026-12-30T20:00:00+01:00";
+  document.querySelector(".countdown .lab").textContent = "Avant que la cloche ne sonne";
+}
 formBtn.addEventListener("click", () => { Sound.toll(1); if (navigator.vibrate) navigator.vibrate([20, 30, 80]); });
 
 /* ===================== MOTEUR SONORE (généré en direct) ===================== */
@@ -765,7 +777,7 @@ function cdTick() {
   const s = Math.max(0, Math.floor((target - Date.now()) / 1000));
   const v = { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
   for (const k in v) { const t = String(v[k]).padStart(2, "0"); if (cdEls[k].textContent !== t) { cdEls[k].textContent = t; cdEls[k].classList.remove("tick"); void cdEls[k].offsetWidth; cdEls[k].classList.add("tick"); } }
-  if (s === 0) document.querySelector(".countdown .lab").textContent = "Le registre est clos. Le Conteur a choisi.";
+  if (s === 0) document.querySelector(".countdown .lab").textContent = CONFIG.nuitChoisie ? "La cloche a sonné. Le jeu a commencé." : "Le registre est clos. Le Conteur a choisi.";
 }
 cdTick(); setInterval(cdTick, 1000);
 
