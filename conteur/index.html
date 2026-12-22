@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Grimoire du Conteur · Trouble Brewing</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0709">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Grimoire">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel-decorative@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/im-fell-english@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/im-fell-english@5/400-italic.css">
+<style>
+:root{
+  --bg:#0b0709; --panel:#160d11; --panel2:#1f1318; --line:rgba(201,162,74,.25); --gold:#c9a24a; --gold2:#f0d58c; --txt:#eadfca; --mut:#a8987f;
+  --good:#5b8fd6; --out:#4fb0a0; --min:#e0485a; --dem:#ff2a3a; --ok:#6ad08a; --warn:#f0b04a;
+  --deco:"Cinzel Decorative","Cinzel",Georgia,serif; --caps:"Cinzel",Georgia,serif; --fell:"IM Fell English",Georgia,serif;
+  --safeT:env(safe-area-inset-top); --safeB:env(safe-area-inset-bottom);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:radial-gradient(ellipse at 50% 0%,#24121a,var(--bg) 60%) fixed;color:var(--txt);font-family:var(--fell);font-size:18px;line-height:1.5;-webkit-user-select:none;user-select:none;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+#app{display:flex;flex-direction:column;height:100%}
+header{display:flex;align-items:center;gap:10px;padding:calc(8px + var(--safeT)) 14px 8px;border-bottom:1px solid var(--line);background:rgba(11,7,9,.9);flex:none}
+header h1{font-family:var(--deco);font-size:18px;color:var(--gold2);white-space:nowrap}
+header .phase{font-family:var(--caps);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .sp{flex:1}
+.hbtn{display:flex;align-items:center;gap:6px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-family:var(--caps);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2);background:rgba(255,255,255,.03)}
+.hbtn.on{background:var(--gold);color:#1a0d07}
+.hbtn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+main{flex:1;display:flex;min-height:0}
+.col{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 16px calc(24px + var(--safeB))}
+#left{flex:1.15;min-width:0}
+#right{flex:1;min-width:0;border-left:1px solid var(--line)}
+@media (max-width:900px) and (orientation:portrait){ #right{display:none} #right.show{display:block;position:fixed;inset:0;top:calc(56px + var(--safeT));z-index:30;background:var(--bg);border:0} }
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.card h2{font-family:var(--deco);font-size:22px;color:var(--gold2);margin-bottom:6px;line-height:1.2}
+.card h3{font-family:var(--caps);font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin:14px 0 6px}
+.kick{font-family:var(--caps);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.say{position:relative;background:rgba(240,213,140,.07);border-left:4px solid var(--gold);border-radius:10px;padding:12px 14px 12px 16px;margin:10px 0;font-style:italic;font-size:20px;line-height:1.45;color:#fff4dc}
+.say::before{content:"À dire";display:block;font-style:normal;font-family:var(--caps);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.do{list-style:none;margin:8px 0}
+.do li{position:relative;padding:6px 0 6px 28px;border-bottom:1px dashed rgba(255,255,255,.06)}
+.do li::before{content:"➤";position:absolute;left:4px;top:6px;color:var(--gold)}
+.info{background:rgba(91,143,214,.1);border:1px solid rgba(91,143,214,.35);border-radius:10px;padding:10px 12px;margin:10px 0}
+.info b{color:#cfe0ff}
+.answer{display:flex;align-items:center;gap:14px;background:rgba(106,208,138,.1);border:1px solid rgba(106,208,138,.45);border-radius:12px;padding:12px 14px;margin:10px 0}
+.answer .big{font-family:var(--deco);font-size:40px;line-height:1;color:var(--ok);min-width:44px;text-align:center}
+.warn{background:rgba(240,176,74,.1);border:1px solid rgba(240,176,74,.45);border-radius:10px;padding:10px 12px;margin:10px 0;color:#ffe3b0}
+.warn::before{content:"⚠ ";}
+.muted{color:var(--mut);font-size:.9em}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-family:var(--caps);font-size:11px;letter-spacing:.1em;text-transform:uppercase;border:1px solid currentColor;margin:0 2px}
+.t-good{color:var(--good)}.t-out{color:var(--out)}.t-min{color:var(--min)}.t-dem{color:var(--dem)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 18px;border-radius:12px;font-family:var(--caps);font-weight:700;font-size:15px;letter-spacing:.06em;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--gold2)}
+.btn.primary{background:linear-gradient(180deg,#c9a24a,#8a6a24);color:#1a0d07;border:0}
+.btn.red{background:linear-gradient(180deg,#c1121f,#6d0a12);color:#fff;border:0}
+.btn.small{min-height:40px;padding:8px 12px;font-size:13px}
+.btn:disabled{opacity:.35}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.nav{display:flex;gap:10px;margin-top:16px}
+.nav .btn{flex:1}
+.picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:10px 0}
+.pk{min-height:52px;padding:8px 10px;border-radius:12px;border:1.5px solid var(--line);background:rgba(255,255,255,.03);text-align:left;line-height:1.15}
+.pk small{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.pk.on{border-color:var(--gold2);background:rgba(240,213,140,.18);box-shadow:0 0 0 2px rgba(240,213,140,.25) inset}
+.pk.dead{opacity:.45}
+.pk:disabled{opacity:.25}
+.steps{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0 14px}
+.steps span{flex:1;min-width:16px;height:6px;border-radius:3px;background:rgba(255,255,255,.1)}
+.steps span.done{background:var(--gold)}.steps span.cur{background:var(--gold2);box-shadow:0 0 8px var(--gold2)}
+.order{list-style:none;margin:6px 0;font-size:15px}
+.order li{padding:4px 8px;border-radius:8px;display:flex;gap:8px;align-items:center}
+.order li.cur{background:rgba(240,213,140,.14);color:#fff}
+.order li.done{opacity:.45}
+.order li i{font-style:normal;color:var(--mut);font-size:13px;margin-left:auto}
+input[type=text]{width:100%;min-height:48px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);outline:none;font-size:18px;-webkit-user-select:text;user-select:text}
+input[type=text]:focus{border-color:var(--gold)}
+.plist{list-style:none}
+.plist li{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.plist .num{font-family:var(--deco);width:30px;text-align:center;color:var(--gold)}
+.ibtn{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;flex:none;color:var(--gold2)}
+.ibtn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+.counts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.counts div{text-align:center;border-radius:12px;padding:10px 4px;border:1px solid var(--line)}
+.counts b{display:block;font-family:var(--deco);font-size:26px}
+.counts .bad{border-color:var(--min);background:rgba(224,72,90,.1)}
+.counts .good{border-color:var(--ok);background:rgba(106,208,138,.08)}
+.rolegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0 4px}
+.rl{min-height:54px;padding:8px 10px;border-radius:12px;border:1.5px solid var(--line);text-align:left;background:rgba(255,255,255,.03);line-height:1.15}
+.rl small{display:block;font-size:12px;color:var(--mut)}
+.rl.on{background:rgba(240,213,140,.16);border-color:var(--gold2)}
+/* Grimoire */
+.grim{position:relative;width:100%;aspect-ratio:1;max-width:640px;margin:0 auto}
+.seat{position:absolute;width:92px;transform:translate(-50%,-50%);text-align:center}
+.tok{position:relative;width:76px;height:76px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#f8eed6,#d8c49a 70%,#a88a5c);box-shadow:0 5px 14px rgba(0,0,0,.6);color:#2b1a10;font-family:var(--caps);font-weight:700;font-size:11px;line-height:1.05;padding:6px;border:3px solid #ccc}
+.tok.good{border-color:var(--good)}.tok.out{border-color:var(--out)}.tok.min{border-color:var(--min)}.tok.dem{border-color:var(--dem);box-shadow:0 0 16px rgba(255,42,58,.6)}
+.tok.dead{filter:grayscale(1) brightness(.55)}
+.tok.dead::after{content:"✝";position:absolute;inset:0;display:grid;place-items:center;font-size:44px;color:rgba(0,0,0,.55)}
+.seat .nm{font-size:14px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.marks{position:absolute;top:-6px;right:2px;display:flex;flex-direction:column;gap:2px}
+.mk{font-size:10px;font-family:var(--caps);padding:1px 5px;border-radius:6px;background:#2a1a22;border:1px solid var(--line);white-space:nowrap}
+.mk.p{color:#9df58a}.mk.m{color:#9ad0ff}.mk.r{color:#ffb0d0}.mk.v{color:#fff}.mk.d{color:#ffcf7a}
+.center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:44%}
+.center b{font-family:var(--deco);font-size:22px;color:var(--gold2);display:block}
+/* Feuille de détail */
+#sheet{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}
+#sheet.show{display:flex}
+#sheet .in{width:min(720px,100%);max-height:85vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px 18px 0 0;padding:20px 18px calc(20px + var(--safeB))}
+/* Écran secret / révélation */
+#veil{position:fixed;inset:0;z-index:80;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:30px}
+#veil.show{display:flex}
+#veil .who{font-family:var(--deco);font-size:34px;color:var(--gold2)}
+#veil .role{font-family:var(--deco);font-size:44px}
+#veil .abil{max-width:520px;font-size:20px;font-style:italic}
+.timer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.timer .tv{font-family:var(--deco);font-size:40px;min-width:120px;color:var(--gold2)}
+.vote{list-style:none;margin:8px 0}
+.vote li{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:10px}
+.vote li:nth-child(odd){background:rgba(255,255,255,.03)}
+.vote .tg{margin-left:auto;min-width:96px}
+.vote li.dead .nm::after{content:" (fantôme)";color:var(--mut);font-size:13px}
+.tally{font-family:var(--deco);font-size:28px;color:var(--gold2)}
+.win{text-align:center}
+.win h2{font-size:34px}
+body.night{background:#050304}
+body.night .card{background:#0e0709}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{padding:8px 12px;border-radius:999px;border:1px solid var(--line);font-family:var(--caps);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.tabs button.on{background:var(--gold);color:#1a0d07}
+.help p{margin:6px 0}
+.help .r{padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.08)}
+.help .r b{font-family:var(--caps)}
+.log{font-size:14px;color:var(--mut);list-style:none}
+.log li{padding:2px 0}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>Grimoire</h1>
+    <span class="phase" id="phase"></span>
+    <span class="sp"></span>
+    <button class="hbtn" id="bGrim" title="Grimoire"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>Cercle</button>
+    <button class="hbtn" id="bHelp"><svg viewBox="0 0 24 24"><path d="M4 5h7a3 3 0 013 3v12a2 2 0 00-2-2H4zM20 5h-5a3 3 0 00-3 3"/></svg>Règles</button>
+    <button class="hbtn" id="bUndo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg>Annuler</button>
+    <button class="hbtn" id="bMenu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </header>
+  <main>
+    <section class="col" id="left"></section>
+    <section class="col" id="right"></section>
+  </main>
+</div>
+<div id="sheet"><div class="in" id="sheetIn"></div></div>
+<div id="veil"></div>
+
+<script>
+/* =====================================================================
+   GRIMOIRE DU CONTEUR — Trouble Brewing
+   Noms : traduction française de l'application officielle.
+   Les capacités sont résumées, pas recopiées.
+   ===================================================================== */
+const ROLES = {
+  lavandiere:  { n: "Lavandière",  t: "good", a: "Dès la 1re nuit, apprend qu'un de deux joueurs est un Villageois précis." },
+  archiviste:  { n: "Archiviste",  t: "good", a: "Dès la 1re nuit, apprend qu'un de deux joueurs est un Marginal précis (ou qu'il n'y en a aucun)." },
+  detective:   { n: "Détective",   t: "good", a: "Dès la 1re nuit, apprend qu'un de deux joueurs est un Sbire précis." },
+  cuisinier:   { n: "Cuisinier",   t: "good", a: "Dès la 1re nuit, apprend combien de paires de joueurs Mauvais sont assis côte à côte." },
+  empathe:     { n: "Empathe",     t: "good", a: "Chaque nuit, apprend combien de ses 2 voisins vivants sont Mauvais." },
+  voyante:     { n: "Voyante",     t: "good", a: "Chaque nuit, désigne 2 joueurs : apprend si l'un d'eux est le Démon. Un joueur Gentil (le Leurre) passe pour le Démon." },
+  fossoyeur:   { n: "Fossoyeur",   t: "good", a: "Chaque nuit (sauf la 1re), apprend le rôle du joueur exécuté dans la journée." },
+  moine:       { n: "Moine",       t: "good", a: "Chaque nuit (sauf la 1re), protège un autre joueur du Démon." },
+  corneille:   { n: "Corneille",   t: "good", a: "Si elle est tuée la nuit, désigne un joueur et apprend son rôle." },
+  immaculee:   { n: "Immaculée",   t: "good", a: "La 1re fois qu'on la nomine, si le nominateur est un Villageois, il est exécuté immédiatement." },
+  pourfendeuse:{ n: "Pourfendeuse",t: "good", a: "Une fois par partie, le jour, désigne publiquement un joueur : s'il est le Démon, il meurt." },
+  soldat:      { n: "Soldat",      t: "good", a: "Le Démon ne peut pas le tuer." },
+  maire:       { n: "Maire",       t: "good", a: "S'il reste 3 vivants sans exécution, le Bien gagne. S'il est tué la nuit, un autre peut mourir à sa place." },
+  majordome:   { n: "Majordome",   t: "out",  a: "Chaque nuit, choisit un maître : le lendemain, ne peut voter que si son maître vote aussi." },
+  ivrogne:     { n: "Ivrogne",     t: "out",  a: "Croit être un Villageois, mais son pouvoir ne fonctionne pas." },
+  recluse:     { n: "Recluse",     t: "out",  a: "Peut passer pour Mauvaise, Sbire ou Démon, même morte." },
+  saint:       { n: "Saint",       t: "out",  a: "S'il est exécuté, son camp perd." },
+  empoisonneur:{ n: "Empoisonneur",t: "min",  a: "Chaque nuit, empoisonne un joueur jusqu'à la nuit suivante." },
+  espionne:    { n: "Espionne",    t: "min",  a: "Chaque nuit, voit le Grimoire. Peut passer pour Gentille, Villageois ou Marginal." },
+  ecarlate:    { n: "Femme écarlate", t: "min", a: "Si le Démon meurt alors qu'il reste 5 vivants ou plus, elle devient le Démon." },
+  baron:       { n: "Baron",       t: "min",  a: "Ajoute 2 Marginaux à la partie (mise en place)." },
+  diablotin:   { n: "Diablotin",   t: "dem",  a: "Chaque nuit (sauf la 1re), tue un joueur. S'il se tue lui-même, un Sbire devient le Diablotin." }
+};
+const TYPES = { good: "Villageois", out: "Marginal", min: "Sbire", dem: "Démon" };
+const TYPESP = { good: "Villageois", out: "Marginaux", min: "Sbires", dem: "Démon" };
+const DIST = { 5:[3,0,1,1], 6:[3,1,1,1], 7:[5,0,1,1], 8:[5,1,1,1], 9:[5,2,1,1], 10:[7,0,2,1], 11:[7,1,2,1], 12:[7,2,2,1], 13:[9,0,3,1], 14:[9,1,3,1], 15:[9,2,3,1], 16:[10,2,3,1], 17:[11,2,3,1], 18:[12,2,3,1], 19:[13,2,3,1] };
+
+/* ===================== État & sauvegarde ===================== */
+const KEY = "grimoire-tb-v1";
+let S = load() || fresh();
+let hist = [];
+function fresh() { return { v: 1, view: "setup", step: 0, players: [], roles: [], mode: null, revealIdx: 0, redHerring: null, bluffs: [], night: 0, phase: "setup", stepIdx: 0, nd: {}, poison: null, butler: null, monk: null, slayerUsed: false, virginUsed: false, lastExec: null, swDemonDay: null, day: null, log: [], winner: null, ui: { grim: false, help: false, helpTab: "deroule" } }; }
+function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function snap() { hist.push(JSON.stringify(S)); if (hist.length > 80) hist.shift(); }
+function act(fn) { snap(); fn(); save(); render(); }
+function undo() { if (!hist.length) return; S = JSON.parse(hist.pop()); save(); render(); }
+const $ = s => document.querySelector(s);
+const esc = t => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.random() * a.length | 0];
+
+/* ===================== Outils de jeu ===================== */
+const P = id => S.players.find(p => p.id === id);
+const nm = id => { const p = P(id); return p ? p.name : "?"; };
+const alive = () => S.players.filter(p => p.alive);
+const roleOf = p => ROLES[p.role];
+const typeOf = p => roleOf(p).t;
+const isEvil = p => typeOf(p) === "min" || typeOf(p) === "dem";
+const shownRole = p => p.role === "ivrogne" ? (p.fake || p.role) : p.role;      // rôle que le joueur croit avoir
+const poisoned = p => !!(S.poison && S.poison.target === p.id && S.poison.night === S.night);
+const broken = p => p.role === "ivrogne" || poisoned(p);             // pouvoir inopérant (ivre ou empoisonné)
+const withShown = r => S.players.filter(p => shownRole(p) === r);    // joueurs réveillés pour ce rôle
+const withRole = r => S.players.filter(p => p.role === r);
+const demon = () => S.players.find(p => p.role === "diablotin" && p.alive) || S.players.find(p => p.role === "diablotin");
+const minions = () => S.players.filter(p => typeOf(p) === "min");
+const idx = p => S.players.indexOf(p);
+function aliveNeighbours(p) {
+  const n = S.players.length, i = idx(p), res = [];
+  for (let k = 1; k < n && res.length < 1; k++) { const q = S.players[(i - k + n) % n]; if (q.alive && q !== p) res.push(q); }
+  for (let k = 1; k < n && res.length < 2; k++) { const q = S.players[(i + k) % n]; if (q.alive && q !== p && !res.includes(q)) res.push(q); }
+  return res;
+}
+const roleName = r => r ? ROLES[r].n : "—";
+const pRole = p => p.role === "ivrogne" ? `Ivrogne <span class="muted">(croit être ${p.fake ? ROLES[p.fake].n : "… à choisir"})</span>` : roleName(p.role);
+const tagT = t => `<span class="tag t-${t}">${TYPES[t]}</span>`;
+function log(t) { S.log.unshift((S.phase === "night" ? "Nuit " : "Jour ") + S.night + " — " + t); }
+
+/* ===================== Mise en place ===================== */
+const SETUP_STEPS = ["Joueurs", "Rôles", "Distribution", "Secrets", "C'est parti"];
+function needCounts() {
+  const n = S.players.length, d = (DIST[n] || [0, 0, 0, 0]).slice();
+  if (S.roles.includes("baron")) { d[0] -= 2; d[1] += 2; }
+  return d;
+}
+function haveCounts() { const c = [0, 0, 0, 0], k = ["good", "out", "min", "dem"]; S.roles.forEach(r => c[k.indexOf(ROLES[r].t)]++); return c; }
+function randomRoles() {
+  const n = S.players.length; if (!DIST[n]) return;
+  const byT = t => Object.keys(ROLES).filter(r => ROLES[r].t === t);
+  const mins = shuffle(byT("min")).slice(0, DIST[n][2]);
+  const d = DIST[n].slice(); if (mins.includes("baron")) { d[0] -= 2; d[1] += 2; }
+  S.roles = [...shuffle(byT("good")).slice(0, d[0]), ...shuffle(byT("out")).slice(0, d[1]), ...mins, "diablotin"];
+}
+function renderSetup() {
+  const L = $("#left"), st = S.step;
+  let h = `<div class="steps">${SETUP_STEPS.map((x, i) => `<span class="${i < st ? "done" : i === st ? "cur" : ""}"></span>`).join("")}</div>`;
+  if (st === 0) {
+    h += `<div class="card"><p class="kick">Étape 1 / 5</p><h2>Les joueurs</h2>
+      <p class="muted">Ajoutez les joueurs <b>dans l'ordre où ils sont assis</b>, en tournant dans le sens des aiguilles d'une montre. Cet ordre sert aux voisins, aux votes et au Cuisinier. Vous ne jouez pas : le Conteur ne compte pas.</p>
+      <div class="btns" style="margin-bottom:12px"><input type="text" id="newName" placeholder="Prénom du joueur" style="flex:1"><button class="btn primary" id="addP">Ajouter</button></div>
+      <ul class="plist">${S.players.map((p, i) => `<li><span class="num">${i + 1}</span><input type="text" value="${esc(p.name)}" data-ren="${p.id}"><button class="ibtn" data-up="${i}" title="Monter"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button><button class="ibtn" data-down="${i}"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><button class="ibtn" data-del="${i}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li>`).join("")}</ul>
+      <p class="muted">${S.players.length} joueur${S.players.length > 1 ? "s" : ""}. Trouble Brewing se joue de 5 à 15 joueurs${S.players.length > 15 ? ` — <b>au-delà de 15, l'appli ajoute des Villageois (règle maison)</b>` : ""}.</p>
+      <div class="nav"><button class="btn primary" data-go="1" ${S.players.length < 5 || S.players.length > 19 ? "disabled" : ""}>Continuer</button></div></div>`;
+  }
+  if (st === 1) {
+    const need = needCounts(), have = haveCounts(), k = ["good", "out", "min", "dem"], ok = need.every((x, i) => x === have[i]);
+    h += `<div class="card"><p class="kick">Étape 2 / 5</p><h2>Les rôles en jeu</h2>
+      <p class="muted">Pour ${S.players.length} joueurs, il faut exactement ces nombres. Le plus simple : <b>Tirage équilibré</b>, puis ajustez si vous voulez.${S.roles.includes("baron") ? " Le Baron est en jeu : 2 Villageois sont remplacés par 2 Marginaux." : ""}</p>
+      <div class="counts">${k.map((t, i) => `<div class="${need[i] === have[i] ? "good" : "bad"}"><span class="t-${t}">${TYPESP[t]}</span><b>${have[i]} / ${need[i]}</b></div>`).join("")}</div>
+      <div class="btns"><button class="btn primary" id="rand">Tirage équilibré</button><button class="btn" id="clr">Tout retirer</button></div>
+      ${k.map(t => `<h3 class="t-${t}">${TYPESP[t]}</h3><div class="rolegrid">${Object.keys(ROLES).filter(r => ROLES[r].t === t).map(r => `<button class="rl ${S.roles.includes(r) ? "on" : ""}" data-role="${r}"><b>${ROLES[r].n}</b><small>${esc(ROLES[r].a)}</small></button>`).join("")}</div>`).join("")}
+      ${S.roles.includes("ivrogne") ? `<div class="info">L'<b>Ivrogne</b> croira être un Villageois absent du jeu : vous choisirez lequel à l'étape « Secrets ». Dans le sac physique, mettez ce faux jeton Villageois à la place de l'Ivrogne.</div>` : ""}
+      <div class="nav"><button class="btn" data-go="0">Retour</button><button class="btn primary" data-go="2" ${ok ? "" : "disabled"}>Continuer</button></div></div>`;
+  }
+  if (st === 2) {
+    const assigned = S.players.every(p => p.role);
+    h += `<div class="card"><p class="kick">Étape 3 / 5</p><h2>La distribution</h2>
+      <p>Deux façons de faire :</p>
+      <div class="btns"><button class="btn ${S.mode === "app" ? "primary" : ""}" id="mApp">L'appli tire au sort</button><button class="btn ${S.mode === "phys" ? "primary" : ""}" id="mPhys">J'ai les jetons physiques</button></div>`;
+    if (S.mode === "app") {
+      h += `<div class="info">L'appli a attribué les rôles au hasard. Ensuite, <b>passez l'iPad</b> à chaque joueur : il touche « Voir mon rôle », le lit, puis le cache avant de rendre l'iPad.</div>
+        <div class="btns"><button class="btn" id="reroll">Nouveau tirage</button><button class="btn primary" id="reveal">Faire découvrir les rôles (iPad qui tourne)</button></div>`;
+    }
+    if (S.mode === "phys") {
+      h += `<div class="info">Mettez dans le sac les jetons des rôles choisis${S.roles.includes("ivrogne") ? " (pour l'Ivrogne : le faux jeton Villageois choisi à l'étape suivante)" : ""}. Chaque joueur tire un jeton en secret. Puis notez ici ce que chacun a tiré.</div>
+        ${S.players.map(p => `<div class="btns" style="align-items:center"><b style="min-width:120px">${esc(p.name)}</b><select data-asg="${p.id}" style="flex:1;min-height:46px;border-radius:10px;background:#1f1318;border:1px solid var(--line);padding:0 10px"><option value="">— choisir —</option>${S.roles.map(r => `<option value="${r}" ${p.role === r ? "selected" : ""} ${S.players.some(q => q !== p && q.role === r) ? "disabled" : ""}>${ROLES[r].n}${r === "ivrogne" ? " (a tiré le faux jeton)" : ""}</option>`).join("")}</select></div>`).join("")}`;
+    }
+    if (S.mode) h += `<h3>Récapitulatif (secret)</h3><ul class="log">${S.players.map(p => `<li>${esc(p.name)} : ${p.role ? pRole(p) + " " + tagT(typeOf(p)) : "—"}</li>`).join("")}</ul>`;
+    h += `<div class="nav"><button class="btn" data-go="1">Retour</button><button class="btn primary" data-go="3" ${assigned ? "" : "disabled"}>Continuer</button></div></div>`;
+  }
+  if (st === 3) {
+    const goodNotIn = Object.keys(ROLES).filter(r => (ROLES[r].t === "good" || ROLES[r].t === "out") && !S.roles.includes(r));
+    const tfNotIn = Object.keys(ROLES).filter(r => ROLES[r].t === "good" && !S.roles.includes(r));
+    const drunk = S.players.find(p => p.role === "ivrogne");
+    h += `<div class="card"><p class="kick">Étape 4 / 5</p><h2>Les secrets du Conteur</h2>`;
+    if (drunk) h += `<h3>L'Ivrogne : ${esc(drunk.name)}</h3><p class="muted">Quel Villageois croit-il être ? (un rôle absent du jeu)</p><div class="picker">${tfNotIn.map(r => `<button class="pk ${drunk.fake === r ? "on" : ""}" data-fake="${r}">${ROLES[r].n}</button>`).join("")}</div>`;
+    if (S.players.some(p => p.role === "voyante")) {
+      const goods = S.players.filter(p => !isEvil(p));
+      h += `<h3>Le Leurre de la Voyante</h3><p class="muted">Un joueur <b>Gentil</b> qui passera pour le Démon aux yeux de la Voyante. Conseil : pas la Voyante elle-même.</p><div class="picker">${goods.map(p => `<button class="pk ${S.redHerring === p.id ? "on" : ""}" data-rh="${p.id}">${esc(p.name)}<small>${roleName(p.role)}</small></button>`).join("")}</div>`;
+    }
+    if (S.players.length >= 7) {
+      h += `<h3>Les 3 bluffs du Démon</h3><p class="muted">Trois rôles Gentils <b>absents</b> du jeu que le Démon pourra prétendre être. Choisissez-en 3.</p><div class="picker">${goodNotIn.filter(r => !drunk || r !== drunk.fake).map(r => `<button class="pk ${S.bluffs.includes(r) ? "on" : ""}" data-bluff="${r}">${ROLES[r].n}<small>${TYPES[ROLES[r].t]}</small></button>`).join("")}</div><div class="btns"><button class="btn small" id="autoBluff">Choisir au hasard</button></div>`;
+    } else h += `<div class="info">Moins de 7 joueurs : le Démon et les Sbires ne se connaissent pas et le Démon ne reçoit pas de bluffs.</div>`;
+    const nBluff = Math.min(3, goodNotIn.filter(r => !drunk || r !== drunk.fake).length);
+    const ok = (!drunk || drunk.fake) && (!S.players.some(p => p.role === "voyante") || S.redHerring) && (S.players.length < 7 || S.bluffs.length === nBluff);
+    h += `<div class="nav"><button class="btn" data-go="2">Retour</button><button class="btn primary" data-go="4" ${ok ? "" : "disabled"}>Continuer</button></div></div>`;
+  }
+  if (st === 4) {
+    h += `<div class="card"><p class="kick">Étape 5 / 5</p><h2>Ouvrir la partie</h2>
+      <p class="muted">Tout le monde est assis, chacun connaît son rôle. Lisez ce texte d'introduction, puis lancez la première nuit.</p>
+      <div class="say">Bienvenue à Ravenswood Bluff. Cette nuit, un Démon s'est glissé parmi nous. Chacun de vous a reçu un rôle secret. La plupart d'entre vous sont du <b>Bien</b> : vous gagnez si le Démon meurt. Quelques-uns sont du <b>Mal</b> : ils gagnent s'il ne reste que deux vivants.</div>
+      <div class="say">Le jeu alterne les nuits et les jours. La nuit, vous fermez les yeux ; je réveillerai certains d'entre vous en vous touchant l'épaule. Le jour, vous discutez librement, vous pouvez mentir, et vous pouvez nommer un suspect pour l'exécuter par un vote.</div>
+      <div class="say">Les morts ne sont pas éliminés : ils parlent encore, mais ne peuvent plus nommer, et il leur reste un seul vote pour toute la partie. Ne montrez jamais votre jeton. Des questions ? … Alors, la nuit tombe.</div>
+      <h3>Conseils de premier Conteur</h3><ul class="do"><li>Soyez lent et théâtral : la nuit, marchez autour du cercle même quand personne n'agit.</li><li>Réveillez en touchant l'épaule, répondez par gestes (doigts, hochement de tête) pour rester silencieux.</li><li>En cas de doute sur une règle, tranchez en faveur du plus amusant : c'est vous le Conteur.</li></ul>
+      <div class="nav"><button class="btn" data-go="3">Retour</button><button class="btn red" id="start">Que la première nuit tombe</button></div></div>`;
+  }
+  L.innerHTML = h;
+  // événements
+  L.querySelectorAll("[data-go]").forEach(b => b.onclick = () => act(() => { S.step = +b.dataset.go; }));
+  if (st === 0) {
+    const add = () => { const v = $("#newName").value.trim(); if (!v) return; act(() => S.players.push({ id: "p" + Date.now() + Math.random().toString(36).slice(2, 5), name: v, role: null, alive: true, ghost: true })); setTimeout(() => $("#newName") && $("#newName").focus(), 30); };
+    $("#addP").onclick = add; $("#newName").onkeydown = e => { if (e.key === "Enter") add(); };
+    L.querySelectorAll("[data-ren]").forEach(i => i.onchange = () => act(() => { P(i.dataset.ren).name = i.value.trim() || P(i.dataset.ren).name; }));
+    L.querySelectorAll("[data-up]").forEach(b => b.onclick = () => act(() => { const i = +b.dataset.up; if (i > 0) [S.players[i - 1], S.players[i]] = [S.players[i], S.players[i - 1]]; }));
+    L.querySelectorAll("[data-down]").forEach(b => b.onclick = () => act(() => { const i = +b.dataset.down; if (i < S.players.length - 1) [S.players[i + 1], S.players[i]] = [S.players[i], S.players[i + 1]]; }));
+    L.querySelectorAll("[data-del]").forEach(b => b.onclick = () => act(() => S.players.splice(+b.dataset.del, 1)));
+  }
+  if (st === 1) {
+    $("#rand").onclick = () => act(randomRoles); $("#clr").onclick = () => act(() => S.roles = []);
+    L.querySelectorAll("[data-role]").forEach(b => b.onclick = () => act(() => { const r = b.dataset.role; if (r === "diablotin") return; S.roles = S.roles.includes(r) ? S.roles.filter(x => x !== r) : [...S.roles, r]; if (!S.roles.includes("diablotin")) S.roles.push("diablotin"); }));
+  }
+  if (st === 2) {
+    const deal = () => { const rs = shuffle(S.roles); S.players.forEach((p, i) => { p.role = rs[i]; p.fake = null; }); autoFake(); };
+    $("#mApp").onclick = () => act(() => { S.mode = "app"; deal(); });
+    $("#mPhys").onclick = () => act(() => { S.mode = "phys"; S.players.forEach(p => { p.role = null; p.fake = null; }); });
+    if ($("#reroll")) $("#reroll").onclick = () => act(deal);
+    if ($("#reveal")) $("#reveal").onclick = () => { if (S.players.some(p => p.role === "ivrogne" && !p.fake)) { autoFake(); save(); } startReveal(); };
+    L.querySelectorAll("[data-asg]").forEach(sel => sel.onchange = () => act(() => { P(sel.dataset.asg).role = sel.value || null; }));
+  }
+  if (st === 3) {
+    L.querySelectorAll("[data-fake]").forEach(b => b.onclick = () => act(() => { S.players.find(p => p.role === "ivrogne").fake = b.dataset.fake; S.bluffs = S.bluffs.filter(x => x !== b.dataset.fake); }));
+    L.querySelectorAll("[data-rh]").forEach(b => b.onclick = () => act(() => S.redHerring = b.dataset.rh));
+    L.querySelectorAll("[data-bluff]").forEach(b => b.onclick = () => act(() => { const r = b.dataset.bluff; if (S.bluffs.includes(r)) S.bluffs = S.bluffs.filter(x => x !== r); else if (S.bluffs.length < 3) S.bluffs.push(r); }));
+    if ($("#autoBluff")) $("#autoBluff").onclick = () => act(() => { const d = S.players.find(p => p.role === "ivrogne"); S.bluffs = shuffle(Object.keys(ROLES).filter(r => (ROLES[r].t === "good" || ROLES[r].t === "out") && !S.roles.includes(r) && (!d || r !== d.fake))).slice(0, 3); });
+  }
+  if (st === 4) $("#start").onclick = () => act(() => { S.view = "game"; S.phase = "night"; S.night = 1; S.stepIdx = 0; log("La partie commence."); });
+}
+function autoFake() { const d = S.players.find(p => p.role === "ivrogne"); if (d && !d.fake) d.fake = pick(Object.keys(ROLES).filter(r => ROLES[r].t === "good" && !S.roles.includes(r))); }
+function startReveal() {
+  const V = $("#veil"); let i = 0, shown = false;
+  const draw = () => {
+    if (i >= S.players.length) { V.classList.remove("show"); render(); return; }
+    const p = S.players[i];
+    if (!shown) V.innerHTML = `<p class="kick">Passez l'iPad à</p><p class="who">${esc(p.name)}</p><p class="muted">Les autres détournent les yeux.</p><button class="btn primary" id="vShow">Voir mon rôle</button>`;
+    else { const r = shownRole(p), R = ROLES[r]; V.innerHTML = `<p class="kick">${esc(p.name)}, vous êtes</p><p class="role t-${R.t}">${R.n}</p>${tagT(R.t)}<p class="abil">${esc(R.a)}</p><p class="muted">Mémorisez, puis cachez.</p><button class="btn primary" id="vHide">J'ai vu, cacher</button>`; }
+    V.classList.add("show");
+    const s = $("#vShow"), h = $("#vHide");
+    if (s) s.onclick = () => { shown = true; draw(); };
+    if (h) h.onclick = () => { shown = false; i++; draw(); };
+  };
+  draw();
+}
+
+/* ===================== Les nuits ===================== */
+function nd(k) { const n = S.nd[S.night] || (S.nd[S.night] = {}); return k ? (n[k] || (n[k] = {})) : n; }
+function nightSteps() {
+  const first = S.night === 1, many = S.players.length >= 7, st = [];
+  const wake = r => withShown(r).filter(p => p.alive);
+  st.push({ id: "dusk", t: "Le crépuscule" });
+  if (first) {
+    if (many) { st.push({ id: "mininfo", t: "Les Sbires se découvrent" }); st.push({ id: "deminfo", t: "Le Démon se découvre" }); }
+    if (wake("empoisonneur").length) st.push({ id: "empoisonneur", t: "Empoisonneur", r: "empoisonneur" });
+    if (wake("espionne").length) st.push({ id: "espionne", t: "Espionne", r: "espionne" });
+    ["lavandiere", "archiviste", "detective", "cuisinier", "empathe", "voyante", "majordome"].forEach(r => wake(r).forEach(p => st.push({ id: r + ":" + p.id, t: ROLES[r].n, r, p: p.id })));
+  } else {
+    if (wake("empoisonneur").length) st.push({ id: "empoisonneur", t: "Empoisonneur", r: "empoisonneur" });
+    wake("moine").forEach(p => st.push({ id: "moine:" + p.id, t: "Moine", r: "moine", p: p.id }));
+    if (wake("espionne").length) st.push({ id: "espionne", t: "Espionne", r: "espionne" });
+    if (S.swDemonDay === S.night - 1) st.push({ id: "ecarlate", t: "Femme écarlate devenue Démon" });
+    st.push({ id: "diablotin", t: "Diablotin", r: "diablotin" });
+    const rk = nd("diablotin").killed; const rkp = rk && P(rk);
+    if (rkp && shownRole(rkp) === "corneille") st.push({ id: "corneille", t: "Corneille", r: "corneille", p: rk });
+    if (S.lastExec && S.lastExec.day === S.night - 1) wake("fossoyeur").forEach(p => st.push({ id: "fossoyeur:" + p.id, t: "Fossoyeur", r: "fossoyeur", p: p.id }));
+    ["empathe", "voyante", "majordome"].forEach(r => wake(r).forEach(p => st.push({ id: r + ":" + p.id, t: ROLES[r].n, r, p: p.id })));
+  }
+  st.push({ id: "dawn", t: "L'aube" });
+  return st;
+}
+const pickerHTML = (key, opts = {}) => {
+  const d = nd(opts.store || "x"), sel = [].concat(d[key] || []), max = opts.max || 1;
+  return `<div class="picker">${S.players.map(p => { const dis = opts.filter && !opts.filter(p); return `<button class="pk ${sel.includes(p.id) ? "on" : ""} ${p.alive ? "" : "dead"}" data-pk="${p.id}" data-key="${key}" data-store="${opts.store}" data-max="${max}" ${dis ? "disabled" : ""}>${esc(p.name)}${opts.showRole ? `<small>${roleName(p.role)}</small>` : ""}</button>`; }).join("")}</div>`;
+};
+const brokenNote = p => broken(p) ? `<div class="warn">${esc(p.name)} est ${p.role === "ivrogne" ? "l'<b>Ivrogne</b>" : "<b>empoisonné(e)</b>"} : son pouvoir ne marche pas. Donnez une information <b>fausse</b> (ou vraie, si cela sème mieux le doute).</div>` : "";
+const wakeLine = (p, r) => `Touchez l'épaule de <b>${esc(p.name)}</b> (${ROLES[r].n}${p.role === "ivrogne" ? ", en réalité l'Ivrogne" : ""}).`;
+function pairSuggest(cands, self) {
+  if (!cands.length) return null;
+  const a = pick(cands), others = S.players.filter(q => q !== a && q !== self), b = pick(others);
+  return shuffle([a, b]).concat(a);
+}
+function renderNightStep(stp) {
+  const p = stp.p ? P(stp.p) : null, d = nd(stp.id);
+  let h = "";
+  const sleep = `<div class="say">Ferme les yeux.</div>`;
+  switch (stp.id.split(":")[0]) {
+    case "dusk":
+      h = `<div class="say">${S.night === 1 ? "La nuit tombe sur Ravenswood Bluff." : "Le village a rendu son verdict. La nuit retombe sur Ravenswood."} Tout le monde ferme les yeux… et baisse la tête.</div>
+        <ul class="do"><li>Vérifiez que tous les yeux sont fermés.</li><li>Mettez un fond sonore ou tapotez la table pour couvrir vos pas.</li><li>Marchez autour du cercle entre chaque réveil, même devant ceux qui dorment.</li></ul>`;
+      break;
+    case "mininfo": {
+      const ms = minions(), dm = demon();
+      h = `<div class="say">Sbires, ouvrez les yeux.</div><ul class="do"><li>Touchez l'épaule de : <b>${ms.map(m => esc(m.name)).join(", ")}</b>.</li><li>Montrez « Voici le Démon » et désignez <b>${esc(dm.name)}</b>.</li><li>Ils se voient entre eux.</li></ul><div class="say">Voici votre Démon. Fermez les yeux.</div>`;
+      break; }
+    case "deminfo": {
+      const ms = minions(), dm = demon();
+      h = `<div class="say">Démon, ouvre les yeux.</div><ul class="do"><li>Touchez l'épaule de <b>${esc(dm.name)}</b>.</li><li>Montrez « Voici tes Sbires » et désignez <b>${ms.map(m => esc(m.name)).join(", ")}</b>.</li><li>Montrez « Ces rôles ne sont pas en jeu » puis les jetons : <b>${S.bluffs.map(roleName).join(", ")}</b>.</li></ul><div class="say">Voici tes Sbires. Et ces trois rôles ne sont pas en jeu : tu peux les utiliser pour mentir. Ferme les yeux.</div>`;
+      break; }
+    case "empoisonneur": {
+      const ps = withShown("empoisonneur").filter(q => q.alive)[0];
+      h = `<ul class="do"><li>${wakeLine(ps, "empoisonneur")}</li></ul><div class="say">Empoisonneur, ouvre les yeux. Désigne le joueur que tu veux empoisonner.</div>${pickerHTML("target", { store: stp.id })}<div class="info">Le joueur empoisonné perd son pouvoir cette nuit et demain, sans le savoir.</div>${sleep}`;
+      break; }
+    case "espionne": {
+      const ps = withShown("espionne").filter(q => q.alive)[0];
+      h = `<ul class="do"><li>${wakeLine(ps, "espionne")}</li><li>Montrez-lui le Grimoire aussi longtemps qu'elle le souhaite (le vrai, ou ce cercle).</li></ul><div class="say">Espionne, ouvre les yeux. Regarde le Grimoire.</div><div class="btns"><button class="btn" id="spyGrim">Ouvrir le cercle en plein écran</button></div>${sleep}`;
+      break; }
+    case "lavandiere": case "archiviste": case "detective": {
+      const r = stp.r, kind = r === "lavandiere" ? "good" : r === "archiviste" ? "out" : "min";
+      if (!d.sug) { const c = S.players.filter(q => q !== p && typeOf(q) === kind); const s = pairSuggest(c, p); d.sug = s ? { a: s[0].id, b: s[1].id, role: s[2].role } : { none: true }; save(); }
+      const s = d.sug, lab = { good: "Villageois", out: "Marginal", min: "Sbire" }[kind];
+      h = `<ul class="do"><li>${wakeLine(p, r)}</li></ul><div class="say">${ROLES[r].n}, ouvre les yeux. Voici ce que tu apprends.</div>`;
+      if (s.none) h += `<div class="answer"><span class="big">0</span><div>Aucun ${lab} en jeu : montrez le chiffre <b>zéro</b> (poing fermé) ou le jeton « aucun ».</div></div>`;
+      else h += `<div class="answer"><span class="big">✦</span><div>Montrez le jeton <b>${roleName(s.role)}</b>, puis désignez <b>${esc(nm(s.a))}</b> et <b>${esc(nm(s.b))}</b>.<br><span class="muted">L'un des deux est vraiment ${roleName(s.role)}.</span></div></div>`;
+      h += `<div class="btns"><button class="btn small" id="resug">Autre suggestion</button></div>`;
+      if (kind !== "good") h += `<div class="info">Astuce : la <b>Recluse</b> peut passer pour un Sbire, l'<b>Espionne</b> pour un Villageois ou un Marginal. Vous pouvez en jouer.</div>`;
+      h += brokenNote(p) + sleep;
+      break; }
+    case "cuisinier": {
+      const n = S.players.length; let c = 0; for (let i = 0; i < n; i++) if (isEvil(S.players[i]) && isEvil(S.players[(i + 1) % n])) c++;
+      h = `<ul class="do"><li>${wakeLine(p, "cuisinier")}</li></ul><div class="say">Cuisinier, ouvre les yeux.</div><div class="answer"><span class="big">${c}</span><div>Montrez <b>${c}</b> avec les doigts : nombre de paires de joueurs Mauvais assis côte à côte.</div></div><div class="info">La Recluse peut compter comme Mauvaise, l'Espionne comme Gentille : vous pouvez ajuster.</div>${brokenNote(p)}${sleep}`;
+      break; }
+    case "empathe": {
+      const nb = aliveNeighbours(p), c = nb.filter(isEvil).length;
+      h = `<ul class="do"><li>${wakeLine(p, "empathe")}</li></ul><div class="say">Empathe, ouvre les yeux.</div><div class="answer"><span class="big">${c}</span><div>Montrez <b>${c}</b> avec les doigts.<br><span class="muted">Voisins vivants : ${nb.map(q => esc(q.name)).join(" et ")}.</span></div></div><div class="info">La Recluse peut compter comme Mauvaise, l'Espionne comme Gentille.</div>${brokenNote(p)}${sleep}`;
+      break; }
+    case "voyante": {
+      const ch = [].concat(nd(stp.id).sel || []);
+      const yes = ch.length === 2 && ch.some(id => P(id).role === "diablotin" || id === S.redHerring);
+      h = `<ul class="do"><li>${wakeLine(p, "voyante")}</li></ul><div class="say">Voyante, ouvre les yeux. Désigne deux joueurs.</div>${pickerHTML("sel", { store: stp.id, max: 2 })}`;
+      if (ch.length === 2) h += `<div class="answer"><span class="big">${yes ? "OUI" : "NON"}</span><div>${yes ? "Hochez la tête : l'un des deux est le Démon (ou le Leurre)." : "Secouez la tête : aucun des deux n'est le Démon."}</div></div><div class="info">La Recluse peut passer pour le Démon. Le Leurre est <b>${esc(nm(S.redHerring))}</b>.</div>`;
+      h += brokenNote(p) + sleep;
+      break; }
+    case "majordome":
+      h = `<ul class="do"><li>${wakeLine(p, "majordome")}</li></ul><div class="say">Majordome, ouvre les yeux. Désigne ton maître : demain, tu ne pourras voter que s'il vote aussi.</div>${pickerHTML("target", { store: stp.id, filter: q => q !== p })}${sleep}`;
+      break;
+    case "moine":
+      h = `<ul class="do"><li>${wakeLine(p, "moine")}</li></ul><div class="say">Moine, ouvre les yeux. Désigne le joueur que tu veux protéger cette nuit.</div>${pickerHTML("target", { store: stp.id, filter: q => q !== p })}${brokenNote(p)}${sleep}`;
+      break;
+    case "ecarlate": {
+      const dm = demon();
+      h = `<ul class="do"><li>Touchez l'épaule de <b>${esc(dm.name)}</b> (ex-Femme écarlate).</li><li>Montrez « Tu es » puis le jeton Diablotin.</li></ul><div class="say">Ouvre les yeux. Le Démon est tombé… tu es désormais le Diablotin. Ferme les yeux.</div>`;
+      break; }
+    case "diablotin": {
+      const dm = demon();
+      if (!dm || !dm.alive) { h = `<div class="info">Le Démon est mort : rien à faire.</div>`; break; }
+      const t = nd("diablotin").target, prev = t ? impPreview() : "", res = nd("diablotin").res;
+      h = `<ul class="do"><li>Touchez l'épaule de <b>${esc(dm.name)}</b> (Diablotin).</li></ul><div class="say">Diablotin, ouvre les yeux. Qui veux-tu tuer cette nuit ?</div>${pickerHTML("target", { store: "diablotin", filter: q => q.alive })}`;
+      if (t) h += `<div class="info">${prev}</div>`;
+      if (t && res && res.mayor) h += `<p class="muted">Le Maire est visé : vous pouvez faire mourir quelqu'un d'autre à sa place (ou personne).</p>${pickerHTML("swap", { store: "diablotin", filter: q => q.alive && q.id !== t })}`;
+      if (t && t === dm.id) {
+        const mins = S.players.filter(q => q.alive && typeOf(q) === "min");
+        h += mins.length ? `<p class="muted">Le Diablotin se tue : choisissez le Sbire qui devient Diablotin (de préférence la Femme écarlate).</p>${pickerHTML("heir", { store: "diablotin", filter: q => q.alive && typeOf(q) === "min" })}` : `<div class="warn">Aucun Sbire vivant : le Démon meurt et le Bien gagne.</div>`;
+        if (nd("diablotin").heir) h += `<ul class="do"><li>Réveillez <b>${esc(nm(nd("diablotin").heir))}</b> : montrez « Tu es » puis le jeton Diablotin.</li></ul>`;
+      }
+      h += sleep;
+      break; }
+    case "corneille":
+      h = `<ul class="do"><li>Touchez l'épaule de <b>${esc(p.name)}</b>, tuée cette nuit.</li></ul><div class="say">Corneille, tu es morte cette nuit. Ouvre les yeux et désigne un joueur : tu vas connaître son rôle.</div>${pickerHTML("target", { store: stp.id })}`;
+      if (nd(stp.id).target) h += `<div class="answer"><span class="big">✦</span><div>Montrez-lui le jeton <b>${roleName(P(nd(stp.id).target).role)}</b>.</div></div>`;
+      h += brokenNote(p) + sleep;
+      break;
+    case "fossoyeur": {
+      const ex = P(S.lastExec.id);
+      h = `<ul class="do"><li>${wakeLine(p, "fossoyeur")}</li></ul><div class="say">Fossoyeur, ouvre les yeux. Voici qui a été exécuté aujourd'hui.</div><div class="answer"><span class="big">✦</span><div>Montrez le jeton <b>${roleName(ex.role)}</b> (${esc(ex.name)}).</div></div>${brokenNote(p)}${sleep}`;
+      break; }
+    case "dawn": {
+      const deaths = (nd().deaths || []);
+      h = `<div class="say">Le soleil se lève sur Ravenswood Bluff. Tout le monde ouvre les yeux.</div>`;
+      h += deaths.length ? `<div class="say">Cette nuit, ${deaths.map(id => `<b>${esc(nm(id))}</b>`).join(" et ")} ${deaths.length > 1 ? "ont été retrouvés morts" : "a été retrouvé(e) mort(e)"}. Vous êtes désormais des fantômes : vous pouvez parler, plus nommer, et il vous reste un seul vote.</div>` : `<div class="say">Miracle… personne n'est mort cette nuit.</div>`;
+      h += `<ul class="do"><li>Posez un linceul sur le jeton des morts.</li><li>Ne révélez jamais le rôle d'un mort.</li></ul>`;
+      break; }
+  }
+  return h;
+}
+function impPreview() {
+  const dm = demon(), t = nd("diablotin").target; if (!t) return "";
+  const tp = P(t);
+  if (broken(dm)) return "Le Diablotin est empoisonné : <b>personne ne meurt</b> cette nuit.";
+  if (t === dm.id) return "Le Diablotin se tue lui-même (passage de flambeau).";
+  const monk = S.players.find(q => q.role === "moine" && q.alive && !broken(q)), mt = monk && nd("moine:" + monk.id).target;
+  if (mt === t) return `<b>${esc(tp.name)}</b> est protégé(e) par le Moine : personne ne meurt.`;
+  if (tp.role === "soldat" && !broken(tp)) return `<b>${esc(tp.name)}</b> est le Soldat : personne ne meurt.`;
+  if (tp.role === "maire" && !broken(tp)) { nd("diablotin").res = { mayor: true }; const sw = nd("diablotin").swap; return sw ? `Le Maire est épargné : <b>${esc(nm(sw))}</b> meurt à sa place.` : `<b>${esc(tp.name)}</b> (Maire) mourra, sauf si vous choisissez quelqu'un à sa place.`; }
+  return `<b>${esc(tp.name)}</b> mourra cette nuit.`;
+}
+function resolveImp() {
+  const D = nd("diablotin"); if (D.done) return; D.done = true;
+  const dm = demon(); const t = D.target; if (!t || !dm || broken(dm)) return;
+  const deaths = nd().deaths || (nd().deaths = []);
+  if (t === dm.id) {
+    kill(dm.id, "night"); deaths.push(dm.id);
+    if (D.heir) { const h = P(D.heir); h.role = "diablotin"; log(h.name + " devient le Diablotin."); }
+    D.killed = null; return;
+  }
+  const tp = P(t), monk = S.players.find(q => q.role === "moine" && q.alive && !broken(q)), mt = monk && nd("moine:" + monk.id).target;
+  if (mt === t) { log(tp.name + " protégé(e) par le Moine."); return; }
+  if (tp.role === "soldat" && !broken(tp)) { log("Le Soldat résiste au Démon."); return; }
+  let victim = t; if (tp.role === "maire" && !broken(tp) && D.swap) victim = D.swap;
+  kill(victim, "night"); deaths.push(victim); D.killed = victim; log(nm(victim) + " est tué(e) par le Démon.");
+}
+function kill(id, how) { const p = P(id); if (!p || !p.alive) return; p.alive = false; p.diedHow = how; }
+function checkWin() {
+  const dm = S.players.find(p => p.role === "diablotin" && p.alive);
+  if (!dm) return "good";
+  if (alive().length <= 2) return "evil";
+  return null;
+}
+function demonDied(wasAliveCount) {
+  // Femme écarlate : devient Démon s'il restait 5 vivants ou plus
+  const sw = S.players.find(p => p.role === "ecarlate" && p.alive && !broken(p));
+  if (sw && wasAliveCount >= 5) { sw.role = "diablotin"; S.swDemonDay = S.night; log(sw.name + " (Femme écarlate) devient le Diablotin."); return true; }
+  return false;
+}
+function renderNight() {
+  const st = nightSteps(); if (S.stepIdx >= st.length) S.stepIdx = st.length - 1;
+  const cur = st[S.stepIdx];
+  let h = `<div class="steps">${st.map((x, i) => `<span class="${i < S.stepIdx ? "done" : i === S.stepIdx ? "cur" : ""}"></span>`).join("")}</div>
+    <div class="card"><p class="kick">Nuit ${S.night} · étape ${S.stepIdx + 1} / ${st.length}</p><h2>${esc(cur.t)}${cur.p ? ` <span class="muted" style="font-size:.7em">— ${esc(nm(cur.p))}</span>` : ""}</h2>${renderNightStep(cur)}
+    <div class="nav"><button class="btn" id="prev" ${S.stepIdx === 0 ? "disabled" : ""}>Précédent</button><button class="btn primary" id="next">${cur.id === "dawn" ? "Commencer la journée" : "Suivant"}</button></div></div>
+    <div class="card"><h3>Ordre de la nuit</h3><ol class="order">${st.map((x, i) => `<li class="${i < S.stepIdx ? "done" : i === S.stepIdx ? "cur" : ""}">${esc(x.t)}<i>${x.p ? esc(nm(x.p)) : ""}</i></li>`).join("")}</ol></div>`;
+  $("#left").innerHTML = h;
+  bindPickers();
+  if ($("#resug")) $("#resug").onclick = () => act(() => { delete nd(cur.id).sug; });
+  if ($("#spyGrim")) $("#spyGrim").onclick = () => openGrimFull();
+  $("#prev").onclick = () => act(() => { S.stepIdx--; });
+  $("#next").onclick = () => act(() => {
+    const id = cur.id.split(":")[0];
+    if (id === "empoisonneur") { const t = nd(cur.id).target; S.poison = t ? { target: t, night: S.night } : null; if (t) log(nm(t) + " est empoisonné(e)."); }
+    if (id === "majordome") S.butler = nd(cur.id).target || S.butler;
+    if (id === "diablotin") { const before = alive().length, dm = demon(); resolveImp(); if (dm && !dm.alive && !P(dm.id).alive && !nd("diablotin").heir) { demonDied(before); } }
+    if (id === "dawn") { const w = checkWin(); if (w) { S.winner = w; S.phase = "end"; return; } startDay(); return; }
+    S.stepIdx++;
+  });
+}
+function bindPickers() {
+  document.querySelectorAll("[data-pk]").forEach(b => b.onclick = () => act(() => {
+    const d = nd(b.dataset.store), k = b.dataset.key, max = +b.dataset.max, id = b.dataset.pk;
+    if (max === 1) d[k] = d[k] === id ? null : id;
+    else { let a = [].concat(d[k] || []); a = a.includes(id) ? a.filter(x => x !== id) : [...a, id]; if (a.length > max) a.shift(); d[k] = a; }
+    if (b.dataset.store === "diablotin" && k === "target") { delete d.res; delete d.swap; delete d.heir; }
+  }));
+}
+
+/* ===================== Les journées ===================== */
+function startDay() { S.phase = "day"; S.day = { nominators: [], nominees: [], block: null, high: 0, nom: null, votes: [], timer: 0, deathsShown: false, slayer: null }; }
+const threshold = () => Math.ceil(alive().length / 2);
+function voteOrder(nomineeId) { const n = S.players.length, i = S.players.findIndex(p => p.id === nomineeId), o = []; for (let k = 1; k <= n; k++) o.push(S.players[(i + k) % n]); return o; }
+let timerInt = null;
+function renderDay() {
+  const D = S.day, deaths = (S.nd[S.night] && S.nd[S.night].deaths) || [];
+  let h = `<div class="card"><p class="kick">Jour ${S.night}</p><h2>La journée</h2>
+    <h3>1 · Discussion</h3><div class="say">Le village peut discuter librement. Allez dans les coins, chuchotez, faites des alliances… et mentez si vous le voulez.</div>
+    <div class="timer"><span class="tv" id="tv">${fmtT(D.timer)}</span><button class="btn small" data-t="300">5 min</button><button class="btn small" data-t="480">8 min</button><button class="btn small" data-t="0">Stop</button></div>
+    <p class="muted">Conseil : 8 à 10 min le premier jour, puis de moins en moins. Rappelez le temps qui reste.</p></div>`;
+  // Pourfendeuse
+  const slayers = withShown("pourfendeuse").filter(p => p.alive);
+  if (!S.slayerUsed && slayers.length) {
+    h += `<div class="card"><h3>La Pourfendeuse (si elle se déclare)</h3><p class="muted">Si ${esc(slayers.map(p => p.name).join(" / "))} annonce publiquement viser quelqu'un :</p>${pickerHTML("slay", { store: "day" + S.night })}<div class="btns"><button class="btn red small" id="slayGo" ${nd("day" + S.night).slay ? "" : "disabled"}>Résoudre le tir</button></div></div>`;
+  }
+  // Nominations
+  h += `<div class="card"><h3>2 · Nominations</h3><div class="say">Les nominations sont ouvertes. Un joueur vivant peut nommer quelqu'un, une seule fois par jour. Chacun ne peut être nommé qu'une fois par jour.</div>`;
+  if (!D.nom) {
+    const nd2 = nd("nomsel");
+    h += `<p class="muted">Qui nomme ?</p><div class="picker">${S.players.map(p => `<button class="pk ${nd2.by === p.id ? "on" : ""} ${p.alive ? "" : "dead"}" data-nby="${p.id}" ${!p.alive || D.nominators.includes(p.id) ? "disabled" : ""}>${esc(p.name)}</button>`).join("")}</div>
+      <p class="muted">Qui est nommé ?</p><div class="picker">${S.players.map(p => `<button class="pk ${nd2.who === p.id ? "on" : ""} ${p.alive ? "" : "dead"}" data-nwho="${p.id}" ${D.nominees.includes(p.id) ? "disabled" : ""}>${esc(p.name)}</button>`).join("")}</div>
+      <div class="btns"><button class="btn primary" id="nomGo" ${nd2.by && nd2.who && nd2.by !== nd2.who ? "" : "disabled"}>Ouvrir le vote</button></div>`;
+  } else {
+    const ord = voteOrder(D.nom.who), cnt = D.votes.length, th = threshold(), master = S.butler && P(S.butler);
+    h += `<div class="say"><b>${esc(nm(D.nom.by))}</b>, pourquoi nommes-tu <b>${esc(nm(D.nom.who))}</b> ? … <b>${esc(nm(D.nom.who))}</b>, ta défense ? … Votons. Levez la main quand ma main passe devant vous.</div>
+      <p class="muted">Faites le tour dans le sens horaire en commençant après ${esc(nm(D.nom.who))}. Il faut <b>${th}</b> vote${th > 1 ? "s" : ""} au minimum${D.block ? `, et plus que les ${D.high} votes contre ${esc(nm(D.block))}` : D.high ? `, et plus que ${D.high} (égalité précédente)` : ""}.</p>
+      <ul class="vote">${ord.map(p => { const can = p.alive || p.ghost; const on = D.votes.includes(p.id); return `<li class="${p.alive ? "" : "dead"}"><span class="nm">${esc(p.name)}</span>${p.role === "majordome" && master ? `<span class="muted">(Majordome : vote seulement si ${esc(master.name)} vote)</span>` : ""}<button class="pk tg ${on ? "on" : ""}" data-vote="${p.id}" ${can || on ? "" : "disabled"}>${on ? "✋ Vote" : can ? "—" : "plus de vote"}</button></li>`; }).join("")}</ul>
+      <p>Total : <span class="tally">${cnt}</span> / ${th} requis</p>
+      <div class="btns"><button class="btn primary" id="voteEnd">Clore ce vote</button><button class="btn small" id="voteCancel">Annuler la nomination</button></div>`;
+  }
+  h += `<p style="margin-top:12px">Sur l'échafaud : <b>${D.block ? esc(nm(D.block)) + ` (${D.high} votes)` : "personne"}</b></p></div>`;
+  // Fin de journée
+  h += `<div class="card"><h3>3 · Fin de la journée</h3><div class="say">${D.block ? `Le village a parlé. <b>${esc(nm(D.block))}</b> est exécuté(e). Ne révèle pas ton rôle.` : "Le village hésite… personne n'est exécuté aujourd'hui."}</div><div class="btns"><button class="btn red" id="endDay">Exécuter et passer à la nuit</button></div></div>`;
+  $("#left").innerHTML = h;
+  bindPickers();
+  document.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { S.day.timer = +b.dataset.t; save(); runTimer(); render(); });
+  document.querySelectorAll("[data-nby]").forEach(b => b.onclick = () => act(() => { const n = nd("nomsel"); n.by = n.by === b.dataset.nby ? null : b.dataset.nby; }));
+  document.querySelectorAll("[data-nwho]").forEach(b => b.onclick = () => act(() => { const n = nd("nomsel"); n.who = n.who === b.dataset.nwho ? null : b.dataset.nwho; }));
+  if ($("#nomGo")) $("#nomGo").onclick = () => act(nominate);
+  document.querySelectorAll("[data-vote]").forEach(b => b.onclick = () => act(() => { const id = b.dataset.vote; S.day.votes = S.day.votes.includes(id) ? S.day.votes.filter(x => x !== id) : [...S.day.votes, id]; }));
+  if ($("#voteEnd")) $("#voteEnd").onclick = () => act(closeVote);
+  if ($("#voteCancel")) $("#voteCancel").onclick = () => act(() => { S.day.nominators = S.day.nominators.filter(x => x !== S.day.nom.by); S.day.nominees = S.day.nominees.filter(x => x !== S.day.nom.who); S.day.nom = null; S.day.votes = []; });
+  if ($("#slayGo")) $("#slayGo").onclick = () => act(slay);
+  $("#endDay").onclick = () => act(endDay);
+}
+const fmtT = s => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+function runTimer() { clearInterval(timerInt); if (!S.day || !S.day.timer) return; timerInt = setInterval(() => { if (!S.day) return clearInterval(timerInt); S.day.timer = Math.max(0, S.day.timer - 1); const tv = $("#tv"); if (tv) tv.textContent = fmtT(S.day.timer); if (S.day.timer === 0) { clearInterval(timerInt); try { navigator.vibrate && navigator.vibrate(400); } catch (e) {} bell(); } save(); }, 1000); }
+function nominate() {
+  const n = nd("nomsel"), D = S.day, by = P(n.by), who = P(n.who);
+  D.nominators.push(by.id); D.nominees.push(who.id); n.by = n.who = null;
+  // Immaculée
+  if (who.role === "immaculee" && !S.virginUsed) {
+    S.virginUsed = true;
+    if (!broken(who) && typeOf(by) === "good") {
+      const before = alive().length; kill(by.id, "exec"); S.lastExec = { id: by.id, day: S.night }; log(by.name + " nomme l'Immaculée et est exécuté(e) sur-le-champ.");
+      alert(`⚡ ${by.name} a nommé l'Immaculée : en tant que Villageois, ${by.name} est exécuté(e) immédiatement !\n\nDites : « Un éclair foudroie ${by.name}. ${by.name} est exécuté(e). » La journée s'arrête.`);
+      if (by.role === "diablotin") demonDied(before);
+      const w = checkWin(); if (w) { S.winner = w; S.phase = "end"; return; }
+      goNight(); return;
+    }
+  }
+  D.nom = { by: by.id, who: who.id }; D.votes = [];
+  log(by.name + " nomme " + who.name + ".");
+}
+function closeVote() {
+  const D = S.day, cnt = D.votes.length, th = threshold();
+  D.votes.forEach(id => { const p = P(id); if (!p.alive) p.ghost = false; });
+  if (cnt >= th && cnt > D.high) { D.block = D.nom.who; D.high = cnt; }
+  else if (cnt >= th && cnt === D.high) { D.block = null; }
+  log(`${nm(D.nom.who)} : ${cnt} vote(s).`);
+  D.nom = null; D.votes = [];
+}
+function slay() {
+  const t = nd("day" + S.night).slay, sl = withShown("pourfendeuse").find(p => p.alive); S.slayerUsed = true;
+  const tp = P(t);
+  if (sl && sl.role === "pourfendeuse" && !broken(sl) && tp.role === "diablotin") {
+    const before = alive().length; kill(t, "slayer"); log(sl.name + " abat " + tp.name + " : c'était le Démon !");
+    alert(`💥 ${tp.name} s'effondre : c'était le Démon !`);
+    if (!demonDied(before)) { S.winner = "good"; S.phase = "end"; }
+  } else { log(sl ? sl.name + " tire sur " + tp.name + " : rien ne se passe." : "Tir sans effet."); alert(`Rien ne se passe. ${tp.name} reste debout. (La Recluse peut, si vous le décidez, mourir comme un Démon.)`); }
+}
+function endDay() {
+  const D = S.day;
+  if (D.block) {
+    const p = P(D.block), before = alive().length; kill(p.id, "exec"); S.lastExec = { id: p.id, day: S.night }; log(p.name + " est exécuté(e).");
+    if (p.role === "saint" && !broken(p)) { S.winner = "evil-saint"; S.phase = "end"; return; }
+    if (p.role === "diablotin" && !demonDied(before)) { S.winner = "good"; S.phase = "end"; return; }
+  } else {
+    const mayor = S.players.find(q => q.role === "maire" && q.alive && !broken(q));
+    if (mayor && alive().length === 3) { S.winner = "good-mayor"; S.phase = "end"; return; }
+  }
+  const w = checkWin(); if (w) { S.winner = w; S.phase = "end"; return; }
+  goNight();
+}
+function goNight() { S.phase = "night"; S.night++; S.stepIdx = 0; S.day = null; clearInterval(timerInt); }
+
+/* ===================== Fin de partie ===================== */
+function renderEnd() {
+  const w = S.winner, good = w && w.startsWith("good");
+  const why = { good: "Le Démon est mort.", "good-mayor": "Il ne reste que 3 vivants, aucune exécution, et le Maire est en vie.", evil: "Il ne reste que deux vivants : le Démon règne sur Ravenswood.", "evil-saint": "Le village a exécuté le Saint." }[w];
+  $("#left").innerHTML = `<div class="card win"><p class="kick">Fin de la partie</p><h2 style="color:${good ? "var(--good)" : "var(--dem)"}">${good ? "Le Bien triomphe" : "Le Mal triomphe"}</h2><p>${why}</p>
+    <div class="say">${good ? "La cloche sonne… le Démon est démasqué. Ravenswood Bluff peut dormir en paix. Pour cette nuit." : "Minuit sonne. Il est trop tard : le Démon a gagné. Ravenswood Bluff ne se réveillera pas."} Révélez vos jetons !</div>
+    <h3>Les rôles</h3><ul class="log" style="text-align:left">${S.players.map(p => `<li>${esc(p.name)} : ${pRole(p)} ${tagT(typeOf(p))} ${p.alive ? "" : "✝"}</li>`).join("")}</ul>
+    <div class="btns" style="justify-content:center"><button class="btn" id="again">Rejouer avec les mêmes joueurs</button><button class="btn red" id="reset">Nouvelle partie</button></div></div>`;
+  $("#again").onclick = () => act(() => { const pl = S.players.map(p => ({ id: p.id, name: p.name, role: null, alive: true, ghost: true })); S = fresh(); S.players = pl; S.step = 1; });
+  $("#reset").onclick = () => { if (confirm("Effacer la partie ?")) act(() => { S = fresh(); }); };
+}
+
+/* ===================== Le cercle (grimoire) ===================== */
+function grimHTML() {
+  const n = S.players.length; if (!n) return `<p class="muted">Ajoutez des joueurs.</p>`;
+  const R = 41;
+  return `<div class="grim">${S.players.map((p, i) => {
+    const a = -Math.PI / 2 + i / n * Math.PI * 2, x = 50 + Math.cos(a) * R, y = 50 + Math.sin(a) * R, t = p.role ? typeOf(p) : "";
+    const mk = [];
+    if (S.view === "game") {
+      if (poisoned(p)) mk.push(`<span class="mk p">Poison</span>`);
+      if (p.role === "ivrogne") mk.push(`<span class="mk d">Ivre</span>`);
+      if (S.redHerring === p.id) mk.push(`<span class="mk r">Leurre</span>`);
+      if (S.butler === p.id) mk.push(`<span class="mk m">Maître</span>`);
+      if (!p.alive) mk.push(`<span class="mk v">${p.ghost ? "1 vote" : "0 vote"}</span>`);
+    }
+    return `<div class="seat" style="left:${x}%;top:${y}%" data-seat="${p.id}"><div class="tok ${t} ${p.alive ? "" : "dead"}">${p.role ? esc(roleName(p.role)) : "?"}<div class="marks">${mk.join("")}</div></div><div class="nm">${esc(p.name)}</div></div>`;
+  }).join("")}<div class="center"><b>${S.view === "game" ? (S.phase === "night" ? "Nuit " : S.phase === "day" ? "Jour " : "") + (S.phase === "end" ? "Fin" : S.night) : "Ravenswood"}</b><span class="muted">${alive().length} vivants · seuil ${threshold()}</span></div></div>`;
+}
+function renderGrim(target) {
+  target.innerHTML = `<div class="card"><h3>Le cercle</h3>${grimHTML()}<p class="muted" style="text-align:center">Touchez un joueur pour voir et corriger son état.</p></div>${S.view === "game" ? `<div class="card"><h3>Journal</h3><ul class="log">${S.log.slice(0, 40).map(l => `<li>${esc(l)}</li>`).join("")}</ul></div>` : ""}`;
+  target.querySelectorAll("[data-seat]").forEach(s => s.onclick = () => openSheet(s.dataset.seat));
+}
+function openGrimFull() { const V = $("#veil"); V.innerHTML = `<div style="width:min(92vw,80vh)">${grimHTML()}</div><button class="btn primary" id="vClose">Fermer</button>`; V.classList.add("show"); $("#vClose").onclick = () => V.classList.remove("show"); }
+function openSheet(id) {
+  const p = P(id), Sh = $("#sheet"), In = $("#sheetIn");
+  const R = p.role && ROLES[p.role];
+  In.innerHTML = `<h2 style="font-family:var(--deco);color:var(--gold2)">${esc(p.name)}</h2>
+    <p>${p.role ? pRole(p) + " " + tagT(R.t) : "Pas encore de rôle"}</p>${R ? `<p class="muted">${esc(R.a)}</p>` : ""}
+    ${S.view === "game" ? `<div class="btns"><button class="btn" id="shAlive">${p.alive ? "Marquer mort" : "Ressusciter"}</button>${!p.alive ? `<button class="btn" id="shGhost">${p.ghost ? "Utiliser son vote fantôme" : "Rendre le vote fantôme"}</button>` : ""}</div>
+    <h3 style="font-family:var(--caps);font-size:13px;color:var(--gold);margin-top:14px">Changer le rôle (correction)</h3><div class="rolegrid">${Object.keys(ROLES).map(r => `<button class="rl ${p.role === r ? "on" : ""}" data-sr="${r}"><b>${ROLES[r].n}</b></button>`).join("")}</div>` : ""}
+    <div class="btns"><button class="btn primary" id="shClose">Fermer</button></div>`;
+  Sh.classList.add("show");
+  $("#shClose").onclick = () => Sh.classList.remove("show");
+  Sh.onclick = e => { if (e.target === Sh) Sh.classList.remove("show"); };
+  if ($("#shAlive")) $("#shAlive").onclick = () => { act(() => { p.alive = !p.alive; }); openSheet(id); };
+  if ($("#shGhost")) $("#shGhost").onclick = () => { act(() => { p.ghost = !p.ghost; }); openSheet(id); };
+  In.querySelectorAll("[data-sr]").forEach(b => b.onclick = () => { act(() => { p.role = b.dataset.sr; if (p.role === "ivrogne" && !p.fake) autoFake(); }); openSheet(id); });
+}
+
+/* ===================== Aide ===================== */
+function renderHelp(target) {
+  const tab = S.ui.helpTab;
+  const T = { deroule: "Déroulé", votes: "Votes & morts", roles: "Rôles", mots: "Vocabulaire" };
+  let h = `<div class="card help"><div class="tabs">${Object.keys(T).map(k => `<button class="${tab === k ? "on" : ""}" data-ht="${k}">${T[k]}</button>`).join("")}</div>`;
+  if (tab === "deroule") h += `<p><b>But du Bien :</b> tuer le Démon. <b>But du Mal :</b> qu'il ne reste que 2 vivants.</p>
+    <p><b>Nuit :</b> tout le monde ferme les yeux. Vous réveillez les rôles dans l'ordre affiché, en touchant l'épaule. Vous répondez par gestes.</p>
+    <p><b>Première nuit :</b> pas de meurtre. Les Sbires et le Démon se découvrent (7 joueurs et plus), les rôles d'information reçoivent leur info.</p>
+    <p><b>Jour :</b> annonce des morts, discussion libre (mensonges permis), puis nominations et votes. Au plus une exécution par jour.</p>
+    <p><b>Votre rôle de Conteur :</b> arbitre neutre, mais vous choisissez les fausses infos des joueurs ivres ou empoisonnés : servez-vous-en pour garder la partie serrée.</p>`;
+  if (tab === "votes") h += `<p><b>Nommer :</b> chaque joueur vivant peut nommer une fois par jour ; chaque joueur ne peut être nommé qu'une fois par jour.</p>
+    <p><b>Voter :</b> on vote en faisant le tour dans le sens horaire, en commençant juste après le joueur nommé. Main levée quand votre main passe.</p>
+    <p><b>Seuil :</b> il faut au moins la moitié des vivants (arrondie au-dessus). Le joueur avec le plus de votes au-dessus du seuil monte sur l'échafaud ; en cas d'égalité, personne.</p>
+    <p><b>Exécution :</b> à la fin de la journée, le joueur sur l'échafaud meurt.</p>
+    <p><b>Les morts :</b> parlent toujours, ne nomment plus, et ont un seul vote fantôme pour toute la partie.</p>`;
+  if (tab === "roles") h += ["good", "out", "min", "dem"].map(t => `<h3 class="t-${t}">${TYPESP[t]}</h3>` + Object.keys(ROLES).filter(r => ROLES[r].t === t).map(r => `<div class="r"><b>${ROLES[r].n}</b> — ${esc(ROLES[r].a)}</div>`).join("")).join("");
+  if (tab === "mots") h += `<p><b>Ivre / empoisonné :</b> le pouvoir ne marche pas, sans que le joueur le sache. S'il reçoit une info, elle peut être fausse.</p>
+    <p><b>Leurre :</b> un joueur Gentil que la Voyante voit comme le Démon.</p>
+    <p><b>Passer pour (« registering ») :</b> la Recluse peut apparaître Mauvaise, l'Espionne Gentille. C'est vous qui décidez au cas par cas.</p>
+    <p><b>Bluffs :</b> 3 rôles absents montrés au Démon la 1re nuit, pour qu'il mente.</p>
+    <p><b>Linceul :</b> jeton posé sur un mort. <b>Vote fantôme :</b> le dernier vote d'un mort.</p>`;
+  h += `</div>`;
+  target.innerHTML = h;
+  target.querySelectorAll("[data-ht]").forEach(b => b.onclick = () => { S.ui.helpTab = b.dataset.ht; save(); renderHelp(target); });
+}
+
+/* ===================== Cloche du minuteur ===================== */
+let AC;
+function bell() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const t = AC.currentTime; [[.5, 1, 6], [1, .7, 4], [1.19, .5, 3], [2, .3, 2]].forEach(([r, a, d]) => { const o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = 98 * r * 2; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(a * .3, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d); }); } catch (e) {} }
+
+/* ===================== Rendu général ===================== */
+function render() {
+  const ph = S.view === "setup" ? "Préparation" : S.phase === "night" ? "Nuit " + S.night : S.phase === "day" ? "Jour " + S.night : "Fin de partie";
+  $("#phase").textContent = ph;
+  document.body.classList.toggle("night", S.view === "game" && S.phase === "night");
+  if (S.view === "setup") renderSetup(); else if (S.phase === "night") renderNight(); else if (S.phase === "day") renderDay(); else renderEnd();
+  const R = $("#right");
+  if (S.ui.help) renderHelp(R); else renderGrim(R);
+  R.classList.toggle("show", !!(S.ui.grim || S.ui.help));
+  $("#bGrim").classList.toggle("on", !!S.ui.grim && !S.ui.help); $("#bHelp").classList.toggle("on", !!S.ui.help);
+  $("#bUndo").disabled = !hist.length; $("#bUndo").style.opacity = hist.length ? 1 : .4;
+}
+$("#bGrim").onclick = () => { S.ui.grim = !S.ui.grim; S.ui.help = false; save(); render(); };
+$("#bHelp").onclick = () => { S.ui.help = !S.ui.help; save(); render(); };
+$("#bUndo").onclick = undo;
+$("#bMenu").onclick = () => {
+  const Sh = $("#sheet"), In = $("#sheetIn");
+  In.innerHTML = `<h2 style="font-family:var(--deco);color:var(--gold2)">Menu</h2><div class="btns" style="flex-direction:column">
+    <button class="btn" id="mPrep">Revenir à la préparation</button><button class="btn red" id="mNew">Nouvelle partie (tout effacer)</button><button class="btn primary" id="mClose">Fermer</button></div>
+    <p class="muted" style="margin-top:12px">Astuce iPad : dans Safari, Partager → « Sur l'écran d'accueil » pour l'ouvrir comme une appli. La partie est sauvegardée sur cet iPad.</p>`;
+  Sh.classList.add("show");
+  $("#mClose").onclick = () => Sh.classList.remove("show");
+  $("#mPrep").onclick = () => { act(() => { S.view = "setup"; S.step = 0; }); Sh.classList.remove("show"); };
+  $("#mNew").onclick = () => { if (confirm("Effacer toute la partie ?")) { act(() => { S = fresh(); }); Sh.classList.remove("show"); } };
+};
+// écran toujours allumé pendant la partie
+let lock = null;
+async function keepAwake() { try { if ("wakeLock" in navigator && !lock) { lock = await navigator.wakeLock.request("screen"); lock.addEventListener("release", () => lock = null); } } catch (e) {} }
+document.addEventListener("click", keepAwake, { once: true });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) keepAwake(); });
+render(); if (S.day && S.day.timer) runTimer();
+</script>
+</body>
+</html>
