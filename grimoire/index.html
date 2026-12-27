@@ -80,6 +80,7 @@ main{flex:1 1 0%;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;p
 input{font:inherit;font-size:21px;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:8px;height:52px;padding:0 14px;flex:1 1 auto;min-width:0;width:100%;-webkit-appearance:none}
 input:focus{outline:3px solid var(--soft)}
 .nm button{width:50px;height:52px;margin-left:7px;background:var(--panel2);border-radius:8px;font-size:22px;font-weight:700;flex:none}
+textarea{font:inherit;font-size:20px;line-height:1.4;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:8px;padding:12px 14px;width:100%;display:block;-webkit-appearance:none;resize:vertical;margin-bottom:10px}
 /* village */
 .ring{position:relative;width:100%;max-width:690px;margin:0 auto 14px;padding-bottom:100%}
 @media(min-width:690px){.ring{padding-bottom:690px}}
@@ -170,14 +171,28 @@ const DIST={5:[3,0,1,1],6:[3,1,1,1],7:[5,0,1,1],8:[5,1,1,1],9:[5,2,1,1],10:[7,0,
 const REM={washerwoman:['Villageois','Fausse piste'],librarian:['Marginal','Fausse piste'],investigator:['Sbire','Fausse piste'],fortuneteller:['Leurre'],undertaker:['Mort aujourd’hui'],monk:['En sécurité'],virgin:['Sans capacité'],slayer:['Sans capacité'],butler:['Maître'],drunk:['Est l’Ivrogne'],poisoner:['Empoisonné'],scarletwoman:['Est le Démon'],imp:['Mort'],bureaucrat:['3 votes'],thief:['Vote négatif']};
 const NIGHT1=['dusk','travinfo','bureaucrat','thief','minioninfo','demoninfo','poisoner','washerwoman','librarian','investigator','chef','empath','fortuneteller','butler','spy','dawn'];
 const NIGHTX=['dusk','bureaucrat','thief','poisoner','monk','scarletwoman','imp','newimp','ravenkeeper','empath','fortuneteller','undertaker','butler','spy','dawn'];
+/* Textes à voix haute que Greg peut remplacer par ceux de son livret : {a} accusateur, {b} joueur visé, {n} voix */
+const TEXTS=[
+['story','L’histoire d’ouverture','Cette nuit-là, l’orage s’acharne sur Ravenswood Bluff. Au douzième coup de minuit, un hurlement traverse la pluie.\n\nVous accourez sur la place, lanterne au poing. Là-haut, sur la tour, votre cher Conteur est mort, transpercé par l’aiguille de l’horloge. Goutte à goutte, son sang rougit les pavés.\n\nPersonne n’ose parler. Puis vous comprenez. Un Démon vit parmi vous. La nuit, il tue. Le jour, il a le visage d’un voisin, d’un ami.\n\nChacun de vous détient un petit morceau de la vérité. Mais certains mentent. Trouvez le Démon… avant qu’il ne reste plus personne pour le chercher.'],
+['call','L’ouverture des nominations','J’appelle maintenant les nominations !'],
+['who','Quand quelqu’un nomme','{a} a nommé {b}. {a}, que lui reproches-tu ?'],
+['def','La défense','{b}, le village t’écoute. Défends-toi.'],
+['vote','L’ouverture du vote','Le sort de {b} est entre vos mains. Le vote commence !'],
+['yes','Le vote réussit','{n} voix ! {b} est sur le point de mourir.'],
+['tie','Égalité','{n} voix, égalité ! Personne n’est sur le point de mourir.'],
+['no','Le vote échoue','{n} voix. Ce n’est pas assez : {b} n’ira pas à l’échafaud.'],
+['last','Le dernier appel','Dernier appel pour les nominations ! Trois… deux… un…'],
+['exec','L’exécution','Les nominations sont closes. {b}, le village a tranché. Comment veux-tu mourir ?'],
+['none','Pas d’exécution','Les nominations sont closes. Le village hésite, et personne ne mourra aujourd’hui.']];
 const SPEECH=[
-['Le décor','Bienvenue à Ravenswood Bluff. Un Démon se cache parmi vous. Le jour, vous parlez et vous votez. La nuit, vous fermez les yeux… et il tue.'],
-['Les deux camps','Le Bien gagne si le Démon meurt. Le Mal gagne s’il ne reste que deux personnes en vie. Les Villageois et les Marginaux sont bons. Les Sbires et le Démon sont maléfiques, et eux se connaissent.'],
-['Votre rôle','Vous allez tirer un jeton. Il est secret : ne le montrez jamais, à personne. En revanche, vous pouvez dire ce que vous voulez à qui vous voulez. Mentir est permis, même quand on est bon.'],
-['La nuit','Tout le monde ferme les yeux. Si je vous touche deux fois le genou, ouvrez-les en silence. Je vous montre une info, ou je vous demande de pointer quelqu’un du doigt. Puis vous les refermez.'],
-['Les nominations','En fin de journée, chaque vivant peut nommer une personne, une seule fois. On vote à main levée. Il faut au moins la moitié des vivants, et plus de voix que les autres nommés. Une seule exécution par jour, au maximum.'],
-['Quand on meurt','Vous continuez à jouer ! Vous parlez, vous mentez, vous gagnez avec votre équipe. Vous perdez votre capacité, vous ne nommez plus, et il vous reste un seul vote pour toute la partie.'],
-['Attention aux infos','Certains joueurs peuvent être ivres ou empoisonnés sans le savoir. Leurs infos sont peut-être fausses. Si vous avez une question, venez me voir en privé.']];
+['Les deux camps','Vous allez recevoir un jeton. Bleu, vous êtes bon : votre but est de tuer le Démon. Rouge, vous êtes maléfique : votre but est qu’il ne reste que deux joueurs en vie. Les maléfiques se connaissent. Les bons, non.'],
+['Votre secret','Ne montrez jamais votre jeton. Mais dites ce que vous voulez, à qui vous voulez. Les maléfiques doivent mentir. Les bons, eux aussi, ont parfois intérêt à mentir.'],
+['La nuit','Tout le monde ferme les yeux. Deux petites tapes sur l’épaule ou le genou : ouvrez-les, en silence. Ma main passe devant vos yeux : refermez-les. Je hoche la tête pour oui, je la secoue pour non. Pouce levé, bon. Pouce baissé, maléfique. Mes doigts donnent un nombre. Si je vous le demande, pointez quelqu’un.','Fais chaque geste en même temps que tu l’expliques.'],
+['Le jour','Parlez, enquêtez, accusez. En groupe ou à l’écart. Puis j’appellerai les nominations.'],
+['Les nominations','Pour accuser, dites clairement : « Je nomme » et un prénom. Un seul essai par jour, et seulement si vous êtes en vie. L’accusé se défend, puis je fais le tour du cercle. Main levée, vous voulez l’exécuter. Il faut au moins la moitié des vivants. En cas d’égalité, personne ne meurt.'],
+['La mort','Mourir n’est pas la fin. Vous parlez encore, vous fermez encore les yeux la nuit, vous gagnez ou perdez avec votre camp. Mais vous n’avez plus de capacité, vous ne nommez plus, et il vous reste un seul vote pour toute la partie.'],
+['Le doute','L’alcool et le poison circulent au village. Si vous êtes ivre ou empoisonné, vos informations peuvent être fausses, et je ne vous le dirai pas. Une question ? Venez me voir en privé.'],
+['Le serment','Un par un, vous viendrez devant le Grimoire. Vous piochez, vous regardez votre jeton en secret. Puis vous vous retournez et, face au village, vous jurez : « Je suis villageois. » Tout le monde dit cette phrase, même le Démon. Elle ne prouve donc rien. Vous me rendez votre jeton, face cachée, et vous posez votre jeton de vie sur la Place du Village.']];
 const TRAVSPEECH=['Les Voyageurs','Certains d’entre vous sont des Voyageurs. Leur rôle est connu de tous, mais pas leur camp. On ne peut pas les nommer : on les exile. Tout le monde lève la main, même les morts, et il en faut la moitié du cercle.'];
 const FAQ=[
 ['Je me suis trompé dans une info','Ne dis rien sur le moment. Si l’erreur est grave, va voir le joueur en privé pendant la journée et corrige. Sinon, laisse vivre : il se croira empoisonné, et ça fait partie du jeu.'],
@@ -346,6 +361,10 @@ function ready(){ // le choix obligatoire est-il fait ?
   if(k==='imp'||k==='ravenkeeper')return d.t!==undefined;if(k==='fortuneteller')return d.p.length===2;return true;
 }
 
+/* ---------- Textes personnalisés (gardés d'une partie à l'autre) ---------- */
+const TKEY='grimoire-textes',TX=ls.get(TKEY)||{},base=k=>TEXTS.find(x=>x[0]===k)[2];
+const tx=(k,a,b,n)=>esc(TX[k]&&TX[k].trim()?TX[k]:base(k)).replace(/\n/g,'<br>').replace(/\{a\}/g,()=>a===undefined?'':N(a)).replace(/\{b\}/g,()=>b===undefined?'':N(b)).replace(/\{n\}/g,()=>n);
+
 /* ---------- Morceaux d’interface ---------- */
 const tok=r=>'<div class="tok '+R[r].t+'">'+ico(R[r].i)+'</div>';
 const say=t=>'<div class="say"><em>À lire à voix haute</em>'+t+'</div>';
@@ -359,7 +378,7 @@ const tile=t=>'la tuile <b>'+t+'</b>';
 
 /* ---------- Écrans de mise en place ---------- */
 const V={};
-const PREP=['hub','players','roles','bag','plan','room'],EVE=['rules','deal','prep'];
+const PREP=['hub','players','roles','bag','texts','plan','room'],EVE=['rules','deal','prep'];
 V.players=()=>{const n=S.players.length;return{title:'Combien de joueurs ?',go:'Enregistrer les joueurs',ok:S.players.every(p=>p.n.trim()),
   html:'<div class="big"><div class="n got">'+n+'</div><div class="t">'+['Villageois','Marginaux','Sbires','Démon'].map((t,i)=>DIST[Math.min(n,15)][i]+' '+(DIST[Math.min(n,15)][i]===1&&i===1?'Marginal':DIST[Math.min(n,15)][i]===1&&i===2?'Sbire':t)).join(', ')+(n>15?', '+(n-15)+' Voyageur'+(n>16?'s':''):'')+'<br>Sans te compter, toi le Conteur.</div><button class="btn" data-a="count" data-v="-1" aria-label="Un joueur de moins"'+(n<=5?' disabled':'')+'>−</button><button class="btn" data-a="count" data-v="1" aria-label="Un joueur de plus"'+(n>=20?' disabled':'')+'>+</button></div>'+(n>15?'<p>Au-delà de 15, chaque joueur en plus est un <b>Voyageur</b> : un rôle connu de tous, mais un camp secret. Le maximum est de 20.</p>':'')+
   '<h2>Les prénoms</h2><p class="lead">Dans l’ordre des places, <b>sens des aiguilles d’une montre</b> : plusieurs rôles dépendent des voisins. Tu peux les remplir plus tard, une fois tout le monde assis.</p>'+
@@ -372,8 +391,8 @@ V.roles=()=>{const d=dist(),c=cnt(),ts=['townsfolk','outsider','minion','demon']
   ts.map(t=>'<h2>'+TEAM[t]+'</h2>'+roles('sel',byTeam(t),S.sel)).join('')+(k?'<h2>Voyageurs : '+S.trav.length+' / '+k+'</h2><p>Leur rôle est public. Tu choisiras leur camp le soir même.</p>'+roles('tsel',byTeam('traveller'),S.trav):'')}};
 const tick=(k,t)=>'<button class="tick'+(S.ticks[k]?' on':'')+'" data-a="tick" data-v="'+k+'" aria-pressed="'+!!S.ticks[k]+'"><i>'+(S.ticks[k]?'✓':'')+'</i><span>'+t+'</span></button>';
 const BAGT=['sac','rappel','vie','feuilles','tuiles'],ROOM=[['cercle','Une chaise par joueur, en cercle, avec la place de circuler derrière et au centre.'],['table','Une petite table à l’écart pour le Grimoire, que personne ne voie.'],['coins','Deux ou trois coins calmes pour les apartés.'],['lumiere','Une lumière tamisée pour la nuit, assez claire pour que tu lises les jetons.'],['charge','L’iPad chargé, verrouillage auto sur « Jamais », luminosité basse.'],['page','Cette page ouverte une première fois avec du réseau.'],['boire','De quoi boire, et une pause prévue : à beaucoup, la partie peut être longue.'],['relire','Une partie d’essai jouée sur l’iPad, jusqu’au bout.']];
-const done={players:()=>S.ok.players,roles:()=>S.ok.roles&&rolesOk(),bag:()=>BAGT.every(k=>S.ticks[k]),plan:()=>S.ok.plan,room:()=>ROOM.every(x=>S.ticks[x[0]])};
-V.hub=()=>{const n=S.players.length,rows=[['players','hood','Les joueurs',n+' joueurs'+(n>15?', dont '+(n-15)+' Voyageur'+(n>16?'s':''):'')],['roles','imp','Les rôles',rolesOk()?S.sel.concat(S.trav).map(x=>R[x].n).join(', '):'À choisir'],['bag','bindle','Le sac et le Grimoire',BAGT.filter(k=>S.ticks[k]).length+' points sur '+BAGT.length],['plan','open-book','Mon antisèche','Tes rôles, leur ordre la nuit et ce qu’il faut guetter'],['room','candle-flame','La salle',ROOM.filter(x=>S.ticks[x[0]]).length+' points sur '+ROOM.length]];
+const done={players:()=>S.ok.players,roles:()=>S.ok.roles&&rolesOk(),bag:()=>BAGT.every(k=>S.ticks[k]),plan:()=>S.ok.plan,texts:()=>S.ok.texts,room:()=>ROOM.every(x=>S.ticks[x[0]])};
+V.hub=()=>{const n=S.players.length,rows=[['players','hood','Les joueurs',n+' joueurs'+(n>15?', dont '+(n-15)+' Voyageur'+(n>16?'s':''):'')],['roles','imp','Les rôles',rolesOk()?S.sel.concat(S.trav).map(x=>R[x].n).join(', '):'À choisir'],['bag','bindle','Le sac et le Grimoire',BAGT.filter(k=>S.ticks[k]).length+' points sur '+BAGT.length],['texts','quill-ink','Mes textes à lire','L’histoire et les nominations, avec tes mots si tu veux'],['plan','open-book','Mon antisèche','Tes rôles, leur ordre la nuit et ce qu’il faut guetter'],['room','candle-flame','La salle',ROOM.filter(x=>S.ticks[x[0]]).length+' points sur '+ROOM.length]];
   const nx=rows.find(x=>!done[x[0]]());
   return{title:'Prépare ta partie',go:rolesOk()?'Les joueurs sont là : commencer':'Choisis d’abord les rôles',ok:rolesOk(),html:'<p class="lead">Fais-le quand tu veux, en plusieurs fois. Tout est enregistré sur cet iPad.</p>'+rows.map(x=>'<button class="step'+(nx&&nx[0]===x[0]?' nx':'')+'" data-a="goto" data-v="'+x[0]+'">'+ico(x[1])+'<span><b>'+x[2]+'</b><small>'+x[3]+'</small></span><i class="'+(done[x[0]]()?'y':'')+'">'+(done[x[0]]()?'✓':'')+'</i></button>').join('')}};
 V.bag=()=>{const rem=[];S.sel.concat(S.trav).forEach(r=>(REM[r]||[]).forEach(x=>rem.push([r,x])));
@@ -383,19 +402,25 @@ V.bag=()=>{const rem=[];S.sel.concat(S.trav).forEach(r=>(REM[r]||[]).forEach(x=>
   (S.trav.length?'<div class="warn"><b>Les Voyageurs ne piochent pas.</b> Garde à part, visibles de tous : '+S.trav.map(x=>R[x].n).join(', ')+'. Les volontaires se les répartissent.</div>':'')+
   tick('rappel','Prépare ces jetons de rappel : '+rem.map(x=>'<b>'+x[1]+'</b> ('+R[x[0]].n+')').join(', ')+'.')+
   tick('tuiles','Sors les tuiles <b>Voici le Démon</b>, <b>Voici vos Sbires</b>, <b>Ces rôles ne sont pas en jeu</b> et <b>Vous êtes</b>.')+
-  tick('vie','Place du Village : un jeton de vie par joueur, soit '+S.players.length+', et la pile de jetons de vote à côté.')+tick('feuilles','Prépare les feuilles de rôles à distribuer.')}};
+  tick('vie','Près du sac, une pile de '+S.players.length+' jetons de vie : chacun posera le sien après son serment. La pile de jetons de vote va au centre.')+tick('feuilles','Prépare les feuilles de rôles à distribuer.')}};
+V.texts=()=>({title:'Mes textes à lire',go:'Enregistrer',ok:true,html:'<p class="lead">Voici ce que tu diras à voix haute. Tu veux les mots exacts de ton livret ? Recopie-les ici : ils restent sur cet iPad, pour toutes tes parties.</p><p>Garde <b>{a}</b>, <b>{b}</b> et <b>{n}</b> : ils deviennent l’accusateur, le joueur visé et le nombre de voix.</p>'+
+  TEXTS.map(x=>'<h2><label for="t-'+x[0]+'">'+x[1]+'</label></h2><textarea id="t-'+x[0]+'" data-x="'+x[0]+'" rows="'+(x[0]==='story'?14:2)+'">'+esc(TX[x[0]]||x[2])+'</textarea>'+(TX[x[0]]&&TX[x[0]]!==x[2]?btn('untext','Remettre le texte proposé',x[0]):'')).join('')});
 V.plan=()=>{const l=S.sel.concat(S.trav),inn=k=>l.indexOf(k)>=0||S.fake===k,row=(k,t)=>'<div class="card">'+(R[k]?tok(k):'<div class="tok" style="background:var(--panel2)">'+ico(stepIco[k])+'</div>')+'<div><b>'+(R[k]?R[k].n:stepTitle[k])+(S.fake===k?' (en fait l’Ivrogne)':'')+'</b><p>'+t+'</p></div></div>',big=S.players.length>=7;
   const ex={minioninfo:'Ils ouvrent les yeux ensemble. Tu leur montres le Démon.',demoninfo:'Tu lui montres ses Sbires, puis trois rôles bons absents, pour bluffer.',travinfo:'Tu annonces son camp à chacun. Un Voyageur maléfique voit aussi le Démon.'};
   const f=(o,first)=>o.filter(k=>R[k]?inn(k):k==='travinfo'?S.trav.length:big&&ex[k]).map(k=>row(k,ex[k]||R[k].d)).join(''),day=['virgin','slayer','saint','mayor','butler','gunslinger','beggar','scapegoat','soldier','recluse','drunk','baron'].filter(k=>l.indexOf(k)>=0);
   return{title:'Mon antisèche',go:'J’ai lu',ok:true,html:'<p class="lead">Relis-la une fois. Le soir même, l’iPad te redira tout au bon moment.</p><h2>La première nuit, dans l’ordre</h2>'+f(NIGHT1)+'<h2>Les nuits suivantes, dans l’ordre</h2>'+f(NIGHTX)+(day.length?'<h2>Sans réveil, mais à garder en tête</h2>'+day.map(k=>row(k,R[k].d)).join(''):'')}};
 V.room=()=>({title:'La salle',go:'Enregistrer',ok:true,html:'<p class="lead">Touche chaque ligne quand c’est fait.</p>'+ROOM.map(x=>tick(x[0],x[1])).join('')});
-V.rules=()=>({title:'Explique le jeu',go:'Distribuer les rôles',ok:true,html:'<p class="lead">Tout le monde est assis ? Lis ces paragraphes, sans te presser.</p>'+speech()});
-const speech=()=>SPEECH.concat(S.players.length>15?[TRAVSPEECH]:[]).map(s=>'<h2>'+s[0]+'</h2><div class="say">'+s[1]+'</div>').join('');
+V.rules=()=>({title:'Accueille le village',go:'Commencer le tirage',ok:true,html:'<p class="lead">Baisse la lumière, attends le silence. Raconte l’histoire lentement, puis explique les règles.</p>'+speech()});
+const speech=()=>'<h2>L’histoire</h2><div class="say">'+tx('story')+'</div>'+SPEECH.concat(S.players.length>15?[TRAVSPEECH]:[]).map(s=>'<h2>'+s[0]+'</h2>'+(s[2]?'<p>'+s[2]+'</p>':'')+'<div class="say">'+s[1]+'</div>').join('');
 V.deal=()=>{const i=S.players.findIndex(p=>!p.role),left=bag().concat(S.trav);S.players.forEach(p=>{if(p.role)left.splice(left.indexOf(p.fake||p.role),1)});
   if(i<0)return{title:'Rôles distribués',go:'Préparer les secrets',ok:true,html:'<p class="lead">Vérifie que ton Grimoire correspond : mêmes jetons, même ordre autour du cercle.</p>'+ring()+'<div class="row mid2">'+btn('redeal','Recommencer la distribution')+'</div>'};
-  return{title:'Quel jeton a tiré…',ok:false,go:'Touche le jeton de '+esc(P(i).n),html:'<div class="nm"><span>'+(i+1)+'/'+S.players.length+'</span><input id="p'+i+'" data-n="'+i+'" value="'+esc(P(i).n)+'" aria-label="Prénom du joueur" autocomplete="off" autocorrect="off" maxlength="18"></div>'+
-  (i===0?act('Fais passer le sac : chacun tire un jeton, le regarde en secret et retient son rôle.','Fais le tour du cercle et récupère les jetons un par un.','Pose chaque jeton dans le Grimoire, puis touche ici le même rôle.'):'')+
-  (S.trav.length&&i===0?'<div class="warn">Les Voyageurs ne piochent pas : touche leur jeton public quand tu arrives à leur place.</div>':'')+roles('give',left)}};
+  const n=S.players.length,nm='<div class="nm"><span>'+(i+1)+'/'+n+'</span><input id="p'+i+'" data-n="'+i+'" value="'+esc(P(i).n)+'" aria-label="Prénom du joueur" autocomplete="off" autocorrect="off" maxlength="18"></div>';
+  // écran sans aucun rôle : le joueur est debout à côté de l'iPad
+  if(!S.pick)return{title:esc(P(i).n)+' s’avance',ok:true,go:esc(P(i).n)+' est à sa place : noter son rôle',html:nm+
+    (i===0?'<div class="warn"><b>Avant de commencer :</b> cache l’intérieur du Grimoire, car chacun va s’en approcher. Appelle les joueurs dans l’ordre des places.'+(S.trav.length?' Un Voyageur ne pioche pas : il annonce son rôle à voix haute, puis pose son jeton de vie.':'')+'</div>':'')+
+    say(N(i)+', '+CALLS[i%CALLS.length])+act('Il pioche un jeton dans le sac et le regarde en secret.','Il se retourne et jure face au village : <b>« Je suis villageois. »</b>','Il te rend son jeton, face cachée. Garde-le en main sans le regarder.','Il pose son jeton de vie, côté vivant, sur la Place du Village, à hauteur de sa chaise.')+say(REPLY[i%REPLY.length])};
+  return{title:'Quel jeton a rendu '+esc(P(i).n)+' ?',ok:false,go:'Touche le jeton de '+esc(P(i).n),html:act('Regarde le jeton à l’abri, puis place-le dans le Grimoire.')+roles('give',left)}};
+const CALLS=['approche. Le Grimoire t’attend.','avance dans la lumière.','le destin t’appelle.','plonge la main dans le sac, si tu l’oses.','c’est ton tour. Ne tremble pas.','viens. Le village te regarde.'],REPLY=['Le village te croit… pour l’instant.','Nous verrons bien.','Que la nuit te soit douce.','Si tu le dis.','Une âme de plus au village.'];
 V.prep=()=>{const f=has('fortuneteller'),dr=has('drunk'),b=S.players.length>=7;const tv=idx().filter(isTrav);return{title:'Tes secrets de Conteur',go:'Commencer la première nuit',ok:true,html:
   '<p class="lead">Tout est déjà choisi pour toi. Touche pour modifier.</p>'+
   (dr!==undefined?'<h2>L’Ivrogne</h2><p>C’est '+N(dr)+', qui se croit '+R[P(dr).fake].n+'.</p>'+act(gr('Est l’Ivrogne',dr)):'')+
@@ -405,7 +430,7 @@ V.prep=()=>{const f=has('fortuneteller'),dr=has('drunk'),b=S.players.length>=7;c
 /* ---------- Écrans de nuit ---------- */
 function who(k){const i=holder(k),p=P(i),d=p.role==='drunk';return '<div class="who">'+tok(k)+'<div><h1>'+esc(p.n)+'</h1><p>'+R[k].n+(d?', mais c’est l’Ivrogne':'')+(p.dead?', vient de mourir':'')+'</p></div></div>'+
   (malf(i)?'<div class="warn"><b>'+(d?'C’est l’Ivrogne':'Empoisonné')+' : sa capacité ne marche pas.</b> Fais exactement comme d’habitude, sans rien laisser paraître.'+(['washerwoman','librarian','investigator','chef','empath','fortuneteller','undertaker','ravenkeeper'].indexOf(k)>=0?' L’info proposée ici est volontairement fausse.':'')+'</div>':'')}
-const wake=k=>'Réveille '+N(holder(k))+' : deux petites tapes sur le genou.',sleep='Fais-lui signe de refermer les yeux.';
+const wake=k=>'Réveille '+N(holder(k))+' : deux petites tapes sur le genou.',sleep='Passe la main devant ses yeux : signe de les refermer.';
 const stepTitle={travinfo:'Les Voyageurs',dusk:'Le village s’endort',dawn:'L’aube se lève',minioninfo:'Les Sbires se découvrent',demoninfo:'Le Démon découvre ses Sbires',newimp:'Un nouveau Diablotin'};
 const stepIco={travinfo:'bindle',dusk:'candle-flame',dawn:'sunrise',minioninfo:'domino-mask',demoninfo:'evil-moon',newimp:'imp'};
 const seen=i=>P(i).role==='recluse'?' Astuce : la Recluse peut passer pour maléfique ou pour un autre rôle si tu veux.':P(i).role==='spy'?' Astuce : l’Espionne peut passer pour bonne ou pour un autre rôle si tu veux.':'';
@@ -423,8 +448,8 @@ dusk:()=>'<h1>Nuit '+S.night+'</h1>'+say(S.night===1?'La nuit tombe sur Ravenswo
 travinfo:()=>'<h1 style="margin-bottom:14px">Les Voyageurs</h1><p class="lead">Leur rôle est public, pas leur camp. Réveille-les un par un.</p>'+idx().filter(isTrav).map(i=>'<div class="card">'+tok(P(i).role)+'<div><b>'+esc(P(i).n)+', '+R[P(i).role].n+'</b><p>'+(evil(i)?'Montre '+tile('Vous êtes')+' et un pouce vers le bas : maléfique. Montre ensuite '+tile('Voici le Démon')+' et pointe '+N(demon())+'. Ne montre pas les Sbires.':'Montre '+tile('Vous êtes')+' et un pouce vers le haut : bon.')+'</p></div></div>').join('')+act(idx().some(i=>isTrav(i)&&evil(i))?'#Grimoire : place à l’envers le jeton des Voyageurs maléfiques.':''),
 bureaucrat:()=>who('bureaucrat')+act(wake('bureaucrat'),'Il pointe quelqu’un d’autre que lui :')+players('bureau',{on:[S.bureau],off:i=>i===holder('bureaucrat')})+act(sleep,S.bureau!==null?gr('3 votes',S.bureau):''),
 thief:()=>who('thief')+act(wake('thief'),'Elle pointe quelqu’un d’autre qu’elle :')+players('thief',{on:[S.thief],off:i=>i===holder('thief')})+act(sleep,S.thief!==null?gr('Vote négatif',S.thief):''),
-minioninfo:()=>{const m=idx().filter(i=>R[P(i).role].t==='minion'),z=demon();return '<div class="who"><div class="tok minion">'+ico('domino-mask')+'</div><div><h1>'+m.map(i=>esc(P(i).n)).join(', ')+'</h1><p>'+(m.length>1?'Les Sbires, tous ensemble':'Le Sbire')+'</p></div></div>'+act('Réveille '+list(m.map(N))+'.',m.length>1?'Laisse-les se reconnaître.':'','Montre '+tile('Voici le Démon')+', puis pointe '+N(z)+'.','Fais refermer les yeux.')},
-demoninfo:()=>{const m=idx().filter(i=>R[P(i).role].t==='minion'),z=demon();return '<div class="who">'+tok('imp')+'<div><h1>'+esc(P(z).n)+'</h1><p>Diablotin</p></div></div>'+act('Réveille '+N(z)+'.','Montre '+tile('Voici vos Sbires')+', puis pointe '+list(m.map(N))+'.','Montre '+tile('Ces rôles ne sont pas en jeu')+', puis ces trois jetons. Laisse le temps de les mémoriser :')+roles('info',S.bluffs)+act('Fais refermer les yeux.')},
+minioninfo:()=>{const m=idx().filter(i=>R[P(i).role].t==='minion'),z=demon();return '<div class="who"><div class="tok minion">'+ico('domino-mask')+'</div><div><h1>'+m.map(i=>esc(P(i).n)).join(', ')+'</h1><p>'+(m.length>1?'Les Sbires, tous ensemble':'Le Sbire')+'</p></div></div>'+act('Réveille '+list(m.map(N))+'.',m.length>1?'Laisse-les se reconnaître.':'','Montre '+tile('Voici le Démon')+', puis pointe '+N(z)+'.','Passe la main devant leurs yeux.')},
+demoninfo:()=>{const m=idx().filter(i=>R[P(i).role].t==='minion'),z=demon();return '<div class="who">'+tok('imp')+'<div><h1>'+esc(P(z).n)+'</h1><p>Diablotin</p></div></div>'+act('Réveille '+N(z)+'.','Montre '+tile('Voici vos Sbires')+', puis pointe '+list(m.map(N))+'.','Montre '+tile('Ces rôles ne sont pas en jeu')+', puis ces trois jetons. Laisse le temps de les mémoriser :')+roles('info',S.bluffs)+act('Passe la main devant leurs yeux.')},
 poisoner:()=>who('poisoner')+act(wake('poisoner'),'Il pointe un joueur. Touche ce joueur ici :')+players('poison',{on:[S.poison]})+act(sleep,S.poison!==null?gr('Empoisonné',S.poison):''),
 washerwoman:()=>pairHtml('washerwoman','Villageois'),librarian:()=>pairHtml('librarian','Marginal'),investigator:()=>pairHtml('investigator','Sbire'),
 chef:()=>numHtml('chef',9,'paire'+(S.d.v>1?'s':'')+' de joueurs maléfiques assis côte à côte.'+(malf(holder('chef'))?' (Le vrai chiffre est '+S.d.t+'.)':'')),
@@ -446,8 +471,8 @@ newimp:()=>'<div class="who">'+tok('imp')+'<div><h1>'+esc(P(S.heir).n)+'</h1><p>
 ravenkeeper:()=>{const d=S.d,i=holder('ravenkeeper');return who('ravenkeeper')+act(wake('ravenkeeper'),'Elle pointe un joueur :')+players('raven',{on:[d.t]})+(d.t!==undefined?'<div class="big"><div class="n">'+ico(R[d.r].i)+'</div><div class="t">Montre le jeton de rôle <b>'+R[d.r].n+'</b>.'+(malf(i)?' (Faux : c’est en réalité '+R[P(d.t).role].n+'.)':seen(d.t))+'</div></div>'+act(sleep)+'<div class="row">'+btn('edit','Montrer un autre rôle')+'</div>'+(d.edit?roles('er',IDS,[d.r]):''):'')},
 undertaker:()=>{const d=S.d,i=holder('undertaker'),x=S.executed;return who('undertaker')+'<div class="big"><div class="n">'+ico(R[d.r].i)+'</div><div class="t">Exécuté aujourd’hui : '+N(x)+'.<br>Montre le jeton de rôle <b>'+R[d.r].n+'</b>.'+(malf(i)?' (Faux : c’était '+R[P(x).role].n+'.)':seen(x))+'</div></div>'+act(wake('undertaker'),'Montre le jeton.',sleep)+'<div class="row">'+btn('edit','Montrer un autre rôle')+'</div>'+(d.edit?roles('er',IDS,[d.r]):'')},
 dawn:()=>{const t=S.tonight;return '<h1>'+(S.night===1?'Première aube':t.length?'La nuit a frappé':'Une nuit sans mort')+'</h1>'+act('Attends dix secondes en silence. Laisse monter la tension.')+
-  say(S.night===1?'Le soleil se lève sur Ravenswood Bluff. Ouvrez les yeux. Quelqu’un parmi vous n’est pas celui qu’il prétend être. Trouvez-le avant la nuit.':t.length?'Le jour se lève. Ouvrez les yeux. Le village découvre un corps, froid, sur les pavés. '+list(t.map(N))+' a perdu la vie cette nuit.':'Le jour se lève. Ouvrez les yeux. Vous vous comptez… une fois, deux fois. Personne n’est mort cette nuit.')+
-  (t.length?act('Ne révèle ni son rôle, ni la cause de sa mort.','Place du Village : retourne son jeton de vie et donne-lui un jeton de vote.','#Grimoire : pose un linceul sur le jeton de '+list(t.map(N))+'.'):'')}
+  say(S.night===1?'Le soleil se lève sur Ravenswood Bluff. Ouvrez les yeux. Quelqu’un parmi vous n’est pas celui qu’il prétend être. Trouvez-le avant la nuit.':t.length?'Le jour se lève. Que tout le monde ouvre les yeux. Le village découvre un corps, froid, sur les pavés. '+list(t.map(N))+' a perdu la vie cette nuit.':'Le jour se lève. Ouvrez les yeux. Vous vous comptez… une fois, deux fois. Personne n’est mort cette nuit.')+
+  (t.length?act('Ne révèle ni son rôle, ni la cause de sa mort.','Place du Village : le joueur mort retourne son jeton de vie et y pose un jeton de vote.','#Grimoire : pose un linceul sur le jeton de '+list(t.map(N))+'.'):'')}
 };
 const pickRec=j=>P(j).role==='recluse'?' Astuce : avec la Recluse, tu as le droit de répondre « oui ».':'';
 const rnd2=a=>a[S.night%a.length];
@@ -467,33 +492,35 @@ const D={
 talk:()=>({html:'<h1>Le village discute</h1><div class="time got" id="time">'+clock()+'</div><div class="row mid2">'+[3,5,8,10].map(m=>btn('time',m+' min',m)).join('')+btn('pause',S.day.end?'Pause':'Reprendre')+'</div>'+
   say(S.night===1?'Vous avez '+mins()+' minutes. Levez-vous, parlez à deux ou en petit groupe, partagez vos infos… ou inventez-en.':'Le village a '+mins()+' minutes pour parler. Les morts aussi ont leur mot à dire.')+
   act('Laisse-les parler et circule entre les groupes.','Reste disponible pour les questions en privé.','Quand le temps est écoulé, fais rasseoir tout le monde.')+'<div class="row" style="margin-top:12px">'+slayBtn()+travBtns()+'</div>',go:'Appeler les nominations',ok:true}),
-nom:()=>{const d=S.day,b=d.block;return{html:'<h1>Les nominations</h1>'+(d.noms.length?'':say('J’appelle maintenant les nominations. Qui veut nommer quelqu’un ?'))+
-  (d.msg?'<div class="big"><div class="t">'+d.msg+'</div></div>':'')+
+nom:()=>{const d=S.day,b=d.block;return{html:'<h1>Les nominations</h1>'+(d.msg||d.noms.length?'':say(tx('call'))+act('Tout le monde est revenu à sa place ? On accuse en disant : « Je nomme… »'))+
+  (d.msg?say(d.msg):'')+
   '<div class="big"><div class="n">'+ico(b!==null?'tombstone':'gavel')+'</div><div class="t">'+(b!==null?N(b)+' est <b>sur le point de mourir</b> avec '+d.top+' voix.<br>À '+d.top+' voix contre un autre joueur : égalité, personne ne meurt. À '+(d.top+1)+' ou plus : il prend sa place.':d.top?'Égalité à '+d.top+' voix : <b>personne</b> n’est sur le point de mourir. Il faut au moins '+(d.top+1)+' voix.':'Personne n’est sur le point de mourir. Il faut au moins <b>'+need()+' voix</b> ('+alive().length+' joueurs en vie).')+'</div></div>'+
   '<div class="row">'+(alive().some(i=>!d.noms.some(x=>x.by===i))&&d.noms.length<S.players.length?btn('nnew','Nouvelle nomination',undefined,'go'):'<p>Tous les vivants ont déjà nommé aujourd’hui.</p>')+slayBtn()+(d.noms.length===1&&!d.gun&&(d.first||[]).some(i=>!P(i).dead)&&alive().some(i=>P(i).role==='gunslinger')?btn('gunnew','Tir du Franc-tireur'):'')+travBtns()+'</div>'+
   (d.noms.length?'<h2>Aujourd’hui</h2>'+d.noms.map(x=>'<div class="li"><span>'+N(x.by)+' a nommé '+N(x.who)+'</span><b class="v">'+x.v+' voix</b></div>').join(''):'')+
   (alive().length===3&&works('mayor')!==undefined?'<div class="warn">Trois joueurs en vie et le Maire en fait partie : s’il n’y a pas d’exécution, le Bien gagne.</div>':''),go:'Terminer la journée',ok:true}},
 by:()=>({html:'<h1>Qui nomme ?</h1><p class="lead">Un vivant, une seule fois par jour.</p>'+players('nby',{off:i=>P(i).dead||S.day.noms.some(x=>x.by===i)}),go:'Touche un joueur',ok:false}),
 whom:()=>({html:'<h1>'+esc(P(S.day.by).n)+' nomme…</h1><p class="lead">Chaque joueur ne peut être nommé qu’une fois par jour.'+(idx().some(isTrav)?' Un Voyageur ne se nomme pas : on l’exile.':'')+'</p>'+players('nwho',{off:i=>isTrav(i)||S.day.noms.some(x=>x.who===i)}),go:'Touche un joueur',ok:false}),
-virgin:()=>({html:'<h1>L’Immaculée a parlé</h1>'+say('Halte ! Le procès de '+N(S.day.who)+' n’aura pas lieu. '+N(S.day.by)+', le village se retourne contre toi. C’est toi qui montes à l’échafaud, maintenant.')+act('C’est la première nomination de l’Immaculée, et l’accusateur est un Villageois.','Pas de vote : la journée s’arrête là.','#Grimoire : pose <b>Sans capacité</b> à côté de '+N(S.day.who)+'.'),go:'Exécuter '+esc(P(S.day.by).n),ok:true}),
+virgin:()=>({html:'<h1>L’Immaculée a parlé</h1>'+say(N(S.day.by)+' a nommé '+N(S.day.who)+'… Halte ! Le procès de '+N(S.day.who)+' n’aura pas lieu. '+N(S.day.by)+', le village se retourne contre toi. C’est toi qui montes à l’échafaud, maintenant.')+act('C’est la première nomination de l’Immaculée, et l’accusateur est un Villageois.','Pas de vote : la journée s’arrête là.','#Grimoire : pose <b>Sans capacité</b> à côté de '+N(S.day.who)+'.'),go:'Exécuter '+esc(P(S.day.by).n),ok:true}),
+defend:()=>{const d=S.day;return{html:'<h1>'+esc(P(d.by).n)+' a nommé '+esc(P(d.who).n)+'</h1>'+say(tx('who',d.by,d.who))+act('Laisse '+N(d.by)+' accuser en quelques phrases.')+say(tx('def',d.by,d.who))+act('Laisse à '+N(d.who)+' entre 10 et 30 secondes pour répondre.','Puis place-toi au centre, bras tendu vers '+N(d.who)+'. Tu tourneras lentement, dans le sens des aiguilles d’une montre, en comptant tout haut. '+N(d.who)+' votera en dernier.'),go:'Ouvrir le vote',ok:true}},
+last:()=>({html:'<h1>Dernier appel</h1>'+act('Avance au centre du cercle.')+say(tx('last'))+btn('nback','Quelqu’un veut nommer'),go:'Personne : clore les nominations',ok:true}),
 vote:()=>{const d=S.day,n=S.players.length,o=idx().map(k=>(d.who+1+k)%n),v=tally(),min=Math.max(need(),d.top?d.top+1:0),bu=works('butler'),m=S.master;
-  return{html:'<h1>Procès de '+esc(P(d.who).n)+'</h1>'+(d.votes.length?'':say(N(d.by)+', pourquoi cette accusation ? … '+N(d.who)+', ta défense ? … Le village vote. Qui veut exécuter '+N(d.who)+' ?'))+
+  return{html:'<h1>Procès de '+esc(P(d.who).n)+'</h1>'+say(tx('vote',d.by,d.who))+
   '<div class="tally"><b class="got">'+v+'</b><p>voix sur '+min+' nécessaires'+(d.top?' pour passer devant ('+d.top+' pour l’égalité)':'')+'</p></div><div class="bar"><i style="width:'+Math.min(100,v/min*100)+'%"></i></div>'+
-  '<p>Passe devant chacun dans cet ordre et touche ceux qui ont la main levée.</p>'+
+  '<p>Touche ceux qui ont la main levée quand ton bras passe devant eux.</p>'+
   players('vote',{of:o,num:true,plain:true,on:d.votes,off:cant,sub:wsub})+
   (bu!==undefined&&m!==null&&d.votes.indexOf(bu)>=0&&d.votes.indexOf(m)<0?'<div class="warn">'+N(bu)+' est le Majordome et son maître '+N(m)+' n’a pas voté : sa voix ne devrait pas compter. Retire-la discrètement.</div>':''),go:'Valider : '+v+' voix',ok:true}},
-close:()=>{const b=S.day.block;return{html:'<h1>Fin de la journée</h1>'+say(b!==null?'Le jour décline et le village a tranché. '+N(b)+', avance jusqu’à l’échafaud. Un dernier mot ?':'Le jour décline et le village hésite. Personne ne sera exécuté aujourd’hui.')+(scape(b)!==undefined?'<div class="warn"><b>Le Bouc émissaire peut mourir à sa place.</b> '+N(scape(b))+' est du même camp. C’est toi qui décides.</div>'+btn('scape','Exécuter le Bouc émissaire'):'')+btn('nback','Revenir aux nominations'),go:b!==null?'Exécuter '+esc(P(b).n):'Pas d’exécution, la nuit tombe',ok:true}},
-dead:()=>{const x=S.day.x;return{html:'<h1>'+(S.day.nop?esc(P(x).n)+' avait déjà perdu la vie':'Exécution de '+esc(P(x).n))+'</h1>'+(S.day.nop?'<p class="lead">L’exécution a bien eu lieu, mais rien ne change.</p>':say('La corde se tend. '+N(x)+' n’est plus.')+act('Ne révèle pas son rôle.','Place du Village : retourne son jeton de vie et donne-lui un jeton de vote.','#Grimoire : pose un linceul sur son jeton.',here('undertaker')||S.fake==='undertaker'?gr('Mort aujourd’hui',x):''))+(S.swNew!==null&&P(x).role==='imp'?'<div class="warn"><b>C’était le Diablotin, mais la partie continue.</b> '+N(S.swNew)+', la Femme écarlate, devient le Démon. Ne dis rien, ne souris pas.</div>':''),go:'La nuit tombe',ok:true}},
+close:()=>{const b=S.day.block;return{html:'<h1>Fin de la journée</h1>'+say(b!==null?tx('exec',undefined,b):tx('none'))+(b!==null?act('Laisse '+N(b)+' choisir sa mort, puis raconte-la en une phrase.'):'')+(scape(b)!==undefined?'<div class="warn"><b>Le Bouc émissaire peut mourir à sa place.</b> '+N(scape(b))+' est du même camp. C’est toi qui décides.</div>'+btn('scape','Exécuter le Bouc émissaire'):'')+btn('nback','Revenir aux nominations'),go:b!==null?'Exécuter '+esc(P(b).n):'Pas d’exécution, la nuit tombe',ok:true}},
+dead:()=>{const x=S.day.x;return{html:'<h1>'+(S.day.nop?esc(P(x).n)+' avait déjà perdu la vie':'Exécution de '+esc(P(x).n))+'</h1>'+(S.day.nop?'<p class="lead">L’exécution a bien eu lieu, mais rien ne change.</p>':say(N(x)+' meurt.')+act('Ne révèle pas son rôle.','Place du Village : le joueur mort retourne son jeton de vie et y pose un jeton de vote.','#Grimoire : pose un linceul sur son jeton.',here('undertaker')||S.fake==='undertaker'?gr('Mort aujourd’hui',x):''))+(S.swNew!==null&&P(x).role==='imp'?'<div class="warn"><b>C’était le Diablotin, mais la partie continue.</b> '+N(S.swNew)+', la Femme écarlate, devient le Démon. Ne dis rien, ne souris pas.</div>':''),go:'La nuit tombe',ok:true}},
 gun:()=>({html:'<h1>Le Franc-tireur vise…</h1><p class="lead">Une seule fois par jour, juste après le premier vote. Il choisit parmi ceux qui viennent de voter.</p>'+players('gwho',{of:(S.day.first||[]).filter(i=>!P(i).dead)}),go:'Touche la cible',ok:false}),
 ex1:()=>({html:'<h1>Exiler qui ?</h1><p class="lead">N’importe qui peut le demander, même un mort. Chaque Voyageur, une fois par jour.</p>'+players('exwho',{of:alive().filter(isTrav),off:i=>(S.day.exd||[]).indexOf(i)>=0}),go:'Touche un Voyageur',ok:false}),
 ex2:()=>{const d=S.day,v=d.votes.length,m=exNeed();return{html:'<h1>Exil de '+esc(P(d.who).n)+'</h1>'+(v?'':say('Le village veut-il bannir '+N(d.who)+' ? Tout le monde peut lever la main, les morts aussi.'))+'<div class="tally"><b class="got">'+v+'</b><p>mains sur '+m+' nécessaires, la moitié de tous les joueurs</p></div><div class="bar"><i style="width:'+Math.min(100,v/m*100)+'%"></i></div><p>Ce n’est pas un vote : les morts gardent leur jeton et aucune capacité ne joue.</p>'+players('vote',{plain:true,on:d.votes}),go:'Valider : '+v+' mains',ok:true}},
-ex3:()=>{const d=S.day;return{html:'<h1>'+(d.gone?'Exil prononcé':'Pas d’exil')+'</h1>'+say(d.gone?N(d.who)+' quitte la place sous les huées, et la brume se referme.':'Le village hésite, puis baisse les bras. '+N(d.who)+' reste parmi nous.')+(d.gone?act('Place du Village : retourne son jeton de vie et donne-lui un jeton de vote.','#Grimoire : pose un linceul sur son jeton.','Ce n’est pas une exécution : la journée continue.'):''),go:'Reprendre la journée',ok:true}},
+ex3:()=>{const d=S.day;return{html:'<h1>'+(d.gone?'Exil prononcé':'Pas d’exil')+'</h1>'+say(d.gone?N(d.who)+' quitte la place sous les huées, et la brume se referme.':'Le village hésite, puis baisse les bras. '+N(d.who)+' reste parmi nous.')+(d.gone?act('Place du Village : le joueur mort retourne son jeton de vie et y pose un jeton de vote.','#Grimoire : pose un linceul sur son jeton.','Ce n’est pas une exécution : la journée continue.'):''),go:'Reprendre la journée',ok:true}},
 don1:()=>({html:'<h1>Qui donne son jeton de vote ?</h1><p class="lead">Un mort peut offrir son dernier vote au Mendiant.</p>'+players('dwho',{of:idx().filter(i=>P(i).dead&&P(i).ghost)}),go:'Touche un joueur',ok:false}),
 don2:()=>({html:'<h1>Un jeton pour le Mendiant</h1>'+act('Le Mendiant prend le jeton de vote de '+N(S.day.who)+'.','Dis-lui en privé que '+N(S.day.who)+' est <b>'+(evil(S.day.who)?'maléfique':'bon')+'</b>.'),go:'Reprendre la journée',ok:true}),
 shot1:()=>({html:'<h1>Qui tire ?</h1><p class="lead">N’importe qui peut prétendre être la Pourfendeuse. Fais toujours comme si le tir était réel.</p>'+players('sby',{off:i=>P(i).dead}),go:'Touche un joueur',ok:false}),
 shot2:()=>({html:'<h1>'+esc(P(S.day.by).n)+' vise…</h1>'+players('swho'),go:'Touche la cible',ok:false}),
 shot3:()=>{const d=S.day;return{html:'<h1>'+(d.hit?'Touché !':'Rien ne se passe')+'</h1>'+say(d.hit?'Le carreau siffle à travers la place… et '+N(d.who)+' s’effondre. Mort.':'Le carreau siffle à travers la place… et se perd dans la brume. Rien ne se passe.')+
-  (d.hit?act('Ne révèle pas son rôle.','Place du Village : retourne son jeton de vie et donne-lui un jeton de vote.','#Grimoire : pose un linceul sur son jeton.','Ce n’est pas une exécution : la journée continue.'):'')+(d.real?act('#Grimoire : pose <b>Sans capacité</b> à côté de '+N(d.by)+'.'):'')+
+  (d.hit?act('Ne révèle pas son rôle.','Place du Village : le joueur mort retourne son jeton de vie et y pose un jeton de vote.','#Grimoire : pose un linceul sur son jeton.','Ce n’est pas une exécution : la journée continue.'):'')+(d.real?act('#Grimoire : pose <b>Sans capacité</b> à côté de '+N(d.by)+'.'):'')+
   (d.rec?'<p>'+N(d.who)+' est la Recluse : tu peux décider qu’elle passe pour le Démon.</p>'+btn('srec','La faire mourir'):'')+(d.hit&&S.swNew!==null&&P(d.who).role==='imp'?'<div class="warn"><b>C’était le Diablotin, mais la partie continue.</b> '+N(S.swNew)+', la Femme écarlate, devient le Démon. Ne dis rien.</div>':''),go:over()?'Voir la fin de partie':'Reprendre la journée',ok:true}}
 };
 const exNeed=()=>Math.ceil(S.players.length/2),scape=b=>{const c=works('scapegoat');return b!==null&&c!==undefined&&c!==b&&!P(b).dead&&evil(b)===evil(c)?c:undefined};
@@ -543,19 +570,19 @@ setInterval(()=>{const e=$('#time');if(!e)return;const s=left();e.textContent=cl
 /* ---------- Passage à l’écran suivant ---------- */
 function next(){const p=S.phase,d=S.day;
   if(p==='players'){S.ok.players=true;S.phase='hub';if(!rolesOk()){compose(true);S.ok.roles=false;S.ticks.sac=S.ticks.rappel=S.ticks.vie=false}}
-  else if(p==='roles'||p==='plan'){S.ok[p]=true;S.phase='hub'}else if(p==='bag'||p==='room')S.phase='hub';
+  else if(p==='roles'||p==='plan'||p==='texts'){S.ok[p]=true;S.phase='hub'}else if(p==='bag'||p==='room')S.phase='hub';
   else if(p==='hub')S.phase='rules';else if(p==='rules')S.phase='deal';
-  else if(p==='deal'){prep();S.phase='prep'}
+  else if(p==='deal'){if(S.players.some(x=>!x.role))S.pick=true;else{prep();S.phase='prep'}}
   else if(p==='prep')startNight();
   else if(p==='night')leaveStep();
   else if(p==='day'){const s=d.st;
     if(s==='talk'){d.st='nom';d.left=left();d.end=null}
-    else if(s==='nom')d.st='close';
+    else if(s==='nom')d.st='last';else if(s==='last')d.st='close';else if(s==='defend')d.st='vote';
     else if(s==='virgin')execute(d.by);
     else if(s==='vote'){const v=tally();if(!d.noms.length)d.first=d.votes.slice();d.votes.forEach(i=>{if(P(i).dead)P(i).ghost=false;else if(beg(i))P(i).tk--});d.noms.push({by:d.by,who:d.who,v:v});
-      if(v>=need()&&v>d.top){d.top=v;d.block=d.who;d.msg=N(d.who)+' est maintenant sur le point de mourir.'}
-      else if(v>=need()&&v===d.top){d.block=null;d.msg='Égalité ! Plus personne n’est sur le point de mourir.'}
-      else d.msg='Pas assez de voix contre '+N(d.who)+'.';d.st='nom'}
+      if(v>=need()&&v>d.top){d.top=v;d.block=d.who;d.msg=tx('yes',d.by,d.who,v)}
+      else if(v>=need()&&v===d.top){d.block=null;d.msg=tx('tie',d.by,d.who,v)}
+      else d.msg=tx('no',d.by,d.who,v);d.st='nom'}
     else if(s==='close'){if(d.block!==null)execute(d.block);else{if(alive().length===3&&works('mayor')!==undefined){S.win={t:'good',w:'Trois joueurs en vie, aucune exécution : le Maire fait gagner le Bien.'};S.phase='end'}else startNight()}}
     else if(s==='dead')startNight();
     else if(s==='ex2'){d.gone=d.votes.length>=exNeed();if(d.gone){P(d.who).dead=true;P(d.who).ghost=true}(d.exd=d.exd||[]).push(d.who);d.st='ex3'}
@@ -565,7 +592,7 @@ function next(){const p=S.phase,d=S.day;
 /* ---------- Actions ---------- */
 const quiet={ // ne modifient pas la partie
   tab:v=>{ui.tab=v;ui.sheet=null;ui.quit=false},hide:()=>{ui.hide=true},unhide:()=>{ui.hide=false},eye:()=>{ui.roles=!ui.roles},who:v=>{ui.tab='village';ui.sheet=+v},unsheet:()=>{ui.sheet=null},
-  help:v=>{ui.help=v},homehelp:v=>{ui.tab='help';ui.help=v},quit:()=>{ui.quit=!ui.quit},info:()=>{},tick:k=>{S.ticks[k]=!S.ticks[k];save()},
+  help:v=>{ui.help=v},homehelp:v=>{ui.tab='help';ui.help=v},quit:()=>{ui.quit=!ui.quit},info:()=>{},untext:k=>{delete TX[k];ls.set(TKEY,TX)},tick:k=>{S.ticks[k]=!S.ticks[k];save()},
   home:()=>{ui.back=null;S=fresh(S.players.map(p=>({n:p.n})));H=[];save()},reset:()=>{quiet.home();ui.tab='main';ui.quit=false},
   resume:()=>{S=ui.back.S;H=ui.back.H;ui.back=null;save()},
   again:()=>{S=fresh(S.players.map(p=>({n:p.n})));S.phase='hub';compose(true);H=[];save()},
@@ -577,7 +604,7 @@ function deal(){const b=shuf(bag().concat(S.trav));S.players.forEach((p,i)=>put(
 const acts={
   next:next,count:v=>{if(+v>0)S.players.push({n:'Joueur '+(S.players.length+1)});else S.players.pop()},goto:v=>{S.phase=v},up:v=>{const p=S.players;v=+v;const t=p[v-1];p[v-1]=p[v];p[v]=t},rm:v=>{S.players.splice(+v,1)},
   easy:()=>{S.ticks.sac=S.ticks.rappel=false;compose(true)},hard:()=>{S.ticks.sac=S.ticks.rappel=false;compose(false)},sel:r=>{S.ticks.sac=S.ticks.rappel=false;const k=S.sel.indexOf(r);k<0?S.sel.push(r):S.sel.splice(k,1);S.sel.sort((a,c)=>IDS.indexOf(a)-IDS.indexOf(c));pickFake()},fake:()=>{S.ticks.sac=false;const o=S.fake;for(let i=0;i<20&&S.fake===o;i++)pickFake()},
-  give:r=>put(S.players.find(p=>!p.role),r),redeal:()=>S.players.forEach(p=>{delete p.role;delete p.fake}),
+  give:r=>{put(S.players.find(p=>!p.role),r);S.pick=false},redeal:()=>{S.pick=false;S.players.forEach(p=>{delete p.role;delete p.fake})},
   bluff:r=>{const f=freeGood().filter(x=>S.bluffs.indexOf(x)<0);if(f.length)S.bluffs[S.bluffs.indexOf(r)]=rnd(f)},herr:v=>{S.herring=+v},
   poison:v=>{S.poison=+v},monk:v=>{S.monk=+v},master:v=>{S.d.t=+v;S.master=+v},reroll:()=>enter(S.step),edit:()=>{S.d.edit=!S.d.edit},
   erole:r=>{S.d.role=r;fixPair()},epair:v=>{const d=S.d;v=+v;if(v===d.a||v===d.b)return;d.a=d.b;d.b=v;fixPair()},er:r=>{S.d.r=r;S.d.edit=false},
@@ -586,8 +613,8 @@ const acts={
   imp:v=>{S.d={t:+v}},alt:v=>{S.d.alt=v==='self'?v:+v},heir:v=>{S.d.heir=+v},
   raven:v=>{const r=P(+v).role;S.d={t:+v,r:malf(holder('ravenkeeper'))?fakeRole(r):r}},
   time:v=>{S.day.end=Date.now()+v*60000},pause:()=>{const d=S.day;if(d.end){d.left=left();d.end=null}else d.end=Date.now()+(left()||mins()*60)*1000},
-  nnew:()=>{S.day.st='by';S.day.msg=null},nby:v=>{S.day.by=+v;S.day.st='whom'},nback:()=>{S.day.st='nom'},
-  nwho:v=>{const d=S.day,i=+v;d.who=i;d.votes=[];d.st='vote';if(P(i).role==='virgin'&&!P(i).dead&&!S.virginUsed){S.virginUsed=true;if(!malf(i)&&R[P(d.by).role].t==='townsfolk')d.st='virgin'}},
+  nnew:()=>{S.day.st='by';S.day.msg=null},nby:v=>{S.day.by=+v;S.day.st='whom'},nback:()=>{S.day.st='nom';S.day.msg=null},
+  nwho:v=>{const d=S.day,i=+v;d.who=i;d.votes=[];d.st='defend';if(P(i).role==='virgin'&&!P(i).dead&&!S.virginUsed){S.virginUsed=true;if(!malf(i)&&R[P(d.by).role].t==='townsfolk')d.st='virgin'}},
   vote:v=>{const l=S.day.votes,k=l.indexOf(+v);k<0?l.push(+v):l.splice(k,1)},
   snew:()=>{S.day.from=S.day.st;S.day.st='shot1'},sby:v=>{S.day.by=+v;S.day.st='shot2'},
   swho:v=>{const d=S.day,i=+v,b=d.by;d.who=i;d.real=P(b).role==='slayer'&&!S.slayerUsed;const ok=d.real&&!malf(b);if(d.real)S.slayerUsed=true;d.hit=ok&&P(i).role==='imp'&&!P(i).dead;d.rec=ok&&P(i).role==='recluse'&&!P(i).dead;if(d.hit)kill(i);d.st='shot3'},
@@ -604,6 +631,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(quiet[a]){quiet[a](v);return render(['again','new','demo','resume','home','reset','help'].indexOf(a)>=0)}
   push();acts[a](v);save();render()});
 document.addEventListener('input',e=>{const i=e.target.getAttribute('data-n');if(i!==null){S.players[+i].n=e.target.value;save();const g=S.phase==='players'&&$('.foot .go'),ok=S.players.every(p=>p.n.trim());if(g)g.disabled=!ok}});
+document.addEventListener('input',e=>{const k=e.target.getAttribute('data-x');if(k){TX[k]=e.target.value;ls.set(TKEY,TX)}});
+document.addEventListener('change',e=>{if(S.phase==='deal'&&ui.tab==='main'&&e.target.getAttribute('data-n')!==null)setTimeout(render,250)});
 document.addEventListener('focusin',e=>{const t=e.target;if(t.setSelectionRange&&/^Joueur \d+$/.test(t.value))setTimeout(()=>t.setSelectionRange(0,99),0)});
 if(S.phase!=='home'){ui.back={S:S,H:H};S=fresh()}
 render();
