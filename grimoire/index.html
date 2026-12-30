@@ -99,6 +99,8 @@ textarea{font:inherit;font-size:20px;line-height:1.4;color:var(--ink);background
 .bar2{flex:none;display:flex;justify-content:center;padding:12px 20px 20px}.bar2 .btn{margin:0 8px;min-width:210px;min-height:62px;text-align:center;background:#2c2438;color:#efe6ff;font-size:21px}
 .scr .ring{width:100%;flex:none}
 .deck{flex:1 1 0%;min-height:0;align-content:flex-start;-webkit-overflow-scrolling:touch;display:flex;flex-wrap:wrap;justify-content:center;padding:10px 20px 30px;overflow-y:auto}.deck button{width:118px;height:158px;margin:8px;border-radius:12px;background:#3d2a62;border:3px solid #8f76c4;color:#cbbbe8;display:flex;align-items:center;justify-content:center;font-size:66px}.show>.lab{margin-top:26px;font-size:36px;color:#fff}
+.b.gr{border:2px dashed var(--line)}.b.gr>svg{border-radius:10px}.b.gr .tick{padding:9px 0;font-size:20px;border-top:1px solid var(--line)}.b.gr .btn{margin:12px 0 0}.gp{margin:0 0 8px;font-size:17px;color:var(--soft)}.b.gr.ok{align-items:center;font-size:18px}.b.gr.ok .btn{margin:0 0 0 10px;min-height:44px;padding:6px 14px}
+.gmini{display:flex;align-items:center;width:100%;text-align:left;border:2px dashed var(--line);border-radius:10px;padding:10px 14px;margin:0 0 16px;font-size:17px;min-height:52px}.gmini svg{width:28px;height:28px;margin-right:12px;flex:none}
 /* village */
 .ring{position:relative;width:100%;max-width:640px;margin:0 auto 16px;padding-bottom:100%;background:#120a22;color:#f6efff;border-radius:14px;--soft:#c9b9e6;--panel2:#4a3575}
 @media(min-width:680px){.ring{padding-bottom:640px}}
@@ -442,7 +444,7 @@ function act(){ // regroupe les consignes par type, dans l'ordre
     else add('do',x)});
   return out.map(o=>block(o[0],o[0]==='tap'?o[1].join('<br>'):'<ul class="do">'+o[1].map(t=>'<li>'+t+'</li>').join('')+'</ul>',o[0]==='do'&&S.phase==='night'&&S.step!=='dusk'&&S.step!=='dawn'?'Fais en silence':undefined)).join('');
 }
-const legend=()=>'<div class="legend">'+say('Lis-le aux joueurs, tel quel ou avec tes mots.')+block('do','Un geste ou une action à faire. Ne le dis pas.')+block('grim','Un vrai jeton à poser ou à retirer dans ton Grimoire.')+(OP.solo?'<div class="b blk">'+ico('eyeball')+'<div><em>Écran noir</em>Le seul écran à tourner vers un joueur. Il ne contient que ce qu’il a le droit de voir.</div></div>':'')+block('tap','Touche un joueur ou un bouton pour que l’iPad retienne.')+block('aid','Une explication ou un secret. Ne le lis jamais tout haut.')+'</div>';
+const legend=()=>'<div class="legend">'+say('Lis-le aux joueurs, tel quel ou avec tes mots.')+block('do','Un geste ou une action à faire. Ne le dis pas.')+block('grim','Un vrai jeton à poser ou à retirer dans ton Grimoire.')+(OP.solo?'<div class="b blk">'+ico('eyeball')+'<div><em>Écran noir</em>Le seul écran à tourner vers un joueur. Il ne contient que ce qu’il a le droit de voir.</div></div>':'')+block('tap','Touche un joueur ou un bouton pour que l’iPad retienne.')+(OP.solo?'<div class="b gr">'+ico('secret-book')+'<div><em>Ton Grimoire réel</em>De jour seulement : les jetons à poser ou à retirer pour qu’il reste à jour.</div></div>':'')+block('aid','Une explication ou un secret. Ne le lis jamais tout haut.')+'</div>';
 const gr=(t,i)=>'#Grimoire : pose le jeton <b>'+t+'</b> à côté de '+N(i)+'.';
 const btn=(a,l,v,c)=>'<button class="btn '+(c||'')+'" data-a="'+a+'"'+(v!==undefined?' data-v="'+v+'"':'')+'>'+l+'</button>';
 function players(a,o){o=o||{};return '<div class="grid">'+(o.of||idx()).map((i,k)=>{const p=P(i),on=(o.on||[]).indexOf(i)>=0,off=o.off&&o.off(i);
@@ -588,12 +590,12 @@ const travBtns=()=>(alive().some(i=>isTrav(i)&&(S.day.exd||[]).indexOf(i)<0)?btn
 const mins=()=>[8,8,6,5,4,3][Math.min(S.night,5)];
 const D={
 talk:()=>({html:'<h1>Le village discute</h1><div class="time got" id="time">'+clock()+'</div><div class="row mid2">'+[3,5,8,10].map(m=>btn('time',m+' min',m)).join('')+btn('pause',S.day.end?'Pause':'Reprendre')+'</div>'+
-  say(S.night===1?'Vous avez '+mins()+' minutes. Levez-vous, parlez à deux ou en petit groupe, partagez vos infos… ou inventez-en.':'Le village a '+mins()+' minutes pour parler. Les morts aussi ont leur mot à dire.')+
+  say(S.night===1?'Vous avez '+mins()+' minutes. Levez-vous, parlez à deux ou en petit groupe, partagez vos infos… ou inventez-en.':'Le village a '+mins()+' minutes pour parler. Les morts aussi ont leur mot à dire.')+gbox()+
   act('Laisse-les parler et circule entre les groupes.','Reste disponible pour les questions en privé.','Quand le temps est écoulé, fais rasseoir tout le monde.')+'<div class="row" style="margin-top:12px">'+slayBtn()+travBtns()+'</div>',go:'Appeler les nominations',ok:true}),
 nom:()=>{const d=S.day,b=d.block;return{html:'<h1>Les nominations</h1>'+(d.msg||d.noms.length?'':say(tx('call'))+act('Tout le monde est revenu à sa place ? On accuse en disant : « Je nomme… »'))+
   (d.msg?say(d.msg):'')+
   '<div class="big"><div class="n">'+ico(b!==null?'tombstone':'gavel')+'</div><div class="t">'+(b!==null?N(b)+' est <b>sur le point de mourir</b> avec '+d.top+' voix.<br>À '+d.top+' voix contre un autre joueur : égalité, personne ne meurt. À '+(d.top+1)+' ou plus : il prend sa place.':d.top?'Égalité à '+d.top+' voix : <b>personne</b> n’est sur le point de mourir. Il faut au moins '+(d.top+1)+' voix.':'Personne n’est sur le point de mourir. Il faut au moins <b>'+need()+' voix</b> ('+alive().length+' joueurs en vie).')+'</div></div>'+
-  '<div class="row">'+(alive().some(i=>!d.noms.some(x=>x.by===i))&&d.noms.length<S.players.length?btn('nnew','Nouvelle nomination',undefined,'go'):''+AI+'Tous les vivants ont déjà nommé aujourd’hui.'+AO+'')+slayBtn()+(d.noms.length===1&&!d.gun&&(d.first||[]).some(i=>!P(i).dead)&&alive().some(i=>P(i).role==='gunslinger')?btn('gunnew','Tir du Franc-tireur'):'')+travBtns()+'</div>'+
+  gbtn()+'<div class="row">'+(alive().some(i=>!d.noms.some(x=>x.by===i))&&d.noms.length<S.players.length?btn('nnew','Nouvelle nomination',undefined,'go'):''+AI+'Tous les vivants ont déjà nommé aujourd’hui.'+AO+'')+slayBtn()+(d.noms.length===1&&!d.gun&&(d.first||[]).some(i=>!P(i).dead)&&alive().some(i=>P(i).role==='gunslinger')?btn('gunnew','Tir du Franc-tireur'):'')+travBtns()+'</div>'+
   (d.noms.length?'<h2>Aujourd’hui</h2>'+d.noms.map(x=>'<div class="li"><span>'+N(x.by)+' a nommé '+N(x.who)+'</span><b class="v">'+x.v+' voix</b></div>').join(''):'')+
   (alive().length===3&&works('mayor')!==undefined?'<div class="warn">Trois joueurs en vie et le Maire en fait partie : s’il n’y a pas d’exécution, le Bien gagne.</div>':''),go:'Terminer la journée',ok:true}},
 by:()=>({html:'<h1>Qui nomme ?</h1><p class="lead">Un vivant, une seule fois par jour.</p>'+players('nby',{off:i=>P(i).dead||S.day.noms.some(x=>x.by===i)}),go:'Touche un joueur',ok:false}),
@@ -609,7 +611,7 @@ vote:()=>{const d=S.day,n=S.players.length,o=idx().map(k=>(d.who+1+k)%n),v=tally
   players('vote',{of:o,num:true,plain:true,on:d.votes,off:cant,sub:wsub})+
   (bu!==undefined&&m!==null&&d.votes.indexOf(bu)>=0&&d.votes.indexOf(m)<0?'<div class="warn">'+N(bu)+' est le Majordome et son maître '+N(m)+' n’a pas voté : sa voix ne devrait pas compter. Retire-la discrètement.</div>':''),go:'Valider : '+v+' voix',ok:true}},
 close:()=>{const b=S.day.block;return{html:'<h1>Fin de la journée</h1>'+say(b!==null?tx('exec',undefined,b):tx('none'))+(b!==null?act('Laisse '+N(b)+' choisir sa mort, puis raconte-la en une phrase.'):'')+(scape(b)!==undefined?'<div class="warn"><b>Le Bouc émissaire peut mourir à sa place.</b> '+N(scape(b))+' est du même camp. C’est toi qui décides.</div>'+btn('scape','Exécuter le Bouc émissaire'):'')+btn('nback','Revenir aux nominations'),go:b!==null?'Exécuter '+esc(P(b).n):'Pas d’exécution, la nuit tombe',ok:true}},
-dead:()=>{const x=S.day.x;return{html:'<h1>'+(S.day.nop?esc(P(x).n)+' avait déjà perdu la vie':'Exécution de '+esc(P(x).n))+'</h1>'+(S.day.nop?'<p class="lead">L’exécution a bien eu lieu, mais rien ne change.</p>':say(N(x)+' meurt.')+act('Ne révèle pas son rôle.','Place du Village : le joueur mort retourne son jeton de vie et y pose un jeton de vote.','#Grimoire : pose un linceul sur son jeton.',here('undertaker')||S.fake==='undertaker'?gr('Mort aujourd’hui',x):''))+(S.swNew!==null&&P(x).role==='imp'?'<div class="warn"><b>C’était le Diablotin, mais la partie continue.</b> '+N(S.swNew)+', la Femme écarlate, devient le Démon. Ne dis rien, ne souris pas.</div>':''),go:'La nuit tombe',ok:true}},
+dead:()=>{const x=S.day.x;return{html:'<h1>'+(S.day.nop?esc(P(x).n)+' avait déjà perdu la vie':'Exécution de '+esc(P(x).n))+'</h1>'+(S.day.nop?'<p class="lead">L’exécution a bien eu lieu, mais rien ne change.</p>':say(N(x)+' meurt.')+act('Ne révèle pas son rôle.','Place du Village : le joueur mort retourne son jeton de vie et y pose un jeton de vote.','#Grimoire : pose un linceul sur son jeton.',here('undertaker')||S.fake==='undertaker'?gr('Mort aujourd’hui',x):''))+(S.swNew!==null&&P(x).role==='imp'?'<div class="warn"><b>C’était le Diablotin, mais la partie continue.</b> '+N(S.swNew)+', la Femme écarlate, devient le Démon. Ne dis rien, ne souris pas.</div>':'')+gbtn(),go:'La nuit tombe',ok:true}},
 gun:()=>({html:'<h1>Le Franc-tireur vise…</h1><p class="lead">Une seule fois par jour, juste après le premier vote. Il choisit parmi ceux qui viennent de voter.</p>'+players('gwho',{of:(S.day.first||[]).filter(i=>!P(i).dead)}),go:'Touche la cible',ok:false}),
 ex1:()=>({html:'<h1>Exiler qui ?</h1><p class="lead">N’importe qui peut le demander, même un mort. Chaque Voyageur, une fois par jour.</p>'+players('exwho',{of:alive().filter(isTrav),off:i=>(S.day.exd||[]).indexOf(i)>=0}),go:'Touche un Voyageur',ok:false}),
 ex2:()=>{const d=S.day,v=d.votes.length,m=exNeed();return{html:'<h1>Exil de '+esc(P(d.who).n)+'</h1>'+(v?'':say('Le village veut-il bannir '+N(d.who)+' ? Tout le monde peut lever la main, les morts aussi.'))+'<div class="tally"><b class="got">'+v+'</b><p>mains sur '+m+' nécessaires, la moitié de tous les joueurs</p></div><div class="bar"><i style="width:'+Math.min(100,v/m*100)+'%"></i></div>'+AI+'Ce n’est pas un vote : les morts gardent leur jeton et aucune capacité ne joue.'+AO+''+block('tap','Touche ceux qui lèvent la main :')+players('vote',{plain:true,on:d.votes}),go:'Valider : '+v+' mains',ok:true}},
@@ -627,6 +629,37 @@ const slayBtn=()=>btn('snew','Tir de la Pourfendeuse');
 V.day=()=>D[S.day.st]();
 function execute(i){const d=S.day;d.x=i;d.nop=P(i).dead;jot('exec',undefined,[i]);if(!d.nop){kill(i,true);S.executed=i}d.st='dead';const w=over();if(w){S.win=w;S.phase='end'}}
 V.end=()=>{const g=S.win.t==='good';return{html:'<h1 style="font-size:60px">'+(g?'Le Bien triomphe':'Le Mal l’emporte')+'</h1><p class="lead">'+S.win.w+'</p>'+say(g?'Le Démon s’effondre et l’aube est enfin claire. Ravenswood Bluff est sauvé. Le Bien a gagné !':'Un rire résonne dans les rues vides. Le Démon n’a plus personne à craindre. Le Mal a gagné !')+'<h2>Révèle les rôles</h2>'+ring()+'<div class="row mid2">'+btn('again','Revanche, mêmes joueurs',undefined,'go')+btn('home','Accueil')+'</div><h2>Raconte ce qui s’est passé</h2>'+journal(S.log||[]),go:null}};
+
+/* ---------- Grimoire réel : ce qu'il devrait contenir, moins ce qui est déjà posé ---------- */
+const rtok=i=>i+'|role:'+(P(i).fake||P(i).role);
+function gstate(){ // « place|jeton » pour chaque jeton attendu, de jour
+  const o=[],add=(i,t)=>{if(i!==null&&i!==undefined&&P(i))o.push(i+'|'+t)};
+  idx().forEach(i=>{const p=P(i);if(!p.role)return;o.push(rtok(i));if(p.role==='drunk')add(i,'Est l’Ivrogne');if(p.al==='evil')add(i,'envers');if(p.dead)add(i,'linceul')});
+  (S.log||[]).forEach(e=>{if(PAIR[e.k]&&!e.m&&e.to.length===2){add(e.to[0],REM[e.k][0]);add(e.to[1],REM[e.k][1])}});
+  if(here('fortuneteller'))add(S.herring,'Leurre');if(S.poison!==null&&poisoned(S.poison))add(S.poison,'Empoisonné');
+  if(here('butler')&&!P(has('butler')).dead)add(S.master,'Maître');
+  if(S.executed!==null&&holder('undertaker')!==undefined&&!P(holder('undertaker')).dead)add(S.executed,'Mort aujourd’hui');
+  if(S.virginUsed)add(has('virgin'),'Sans capacité');if(S.slayerUsed)add(has('slayer'),'Sans capacité');
+  if(works('bureaucrat')!==undefined)add(S.bureau,'3 votes');if(works('thief')!==undefined)add(S.thief,'Vote négatif');
+  return o;
+}
+const gdone=()=>S.gs||(S.draw?[]:idx().filter(i=>P(i).role).map(i=>i+'|role:'+(P(i).fake||P(i).was||P(i).role)));
+function gtasks(){ // rangées par place, pour ne faire qu'un tour du Grimoire
+  const now=gstate(),was=gdone(),cut=(a,b)=>{const c=b.slice();return a.filter(x=>{const k=c.indexOf(x);if(k<0)return true;c.splice(k,1);return false})},plus=cut(now,was),less=cut(was,now),o=[];
+  const isR=x=>x.indexOf('|role:')>0,seat=x=>+x.split('|')[0],nm=x=>x.split('|')[1],rn=x=>'<b>'+R[nm(x).slice(5)].n+'</b>';
+  idx().forEach(i=>{const L=less.filter(x=>seat(x)===i),M=plus.filter(x=>seat(x)===i),a=L.find(isR),b=M.find(isR);
+    if(b)o.push({k:(a||'')+'>'+b,i:i,t:a?'remplace '+rn(a)+' par '+rn(b):'place le jeton '+rn(b)});
+    L.filter(x=>!isR(x)).forEach(x=>o.push({k:x+'>',i:i,t:nm(x)==='linceul'?'retire le <b>linceul</b>':nm(x)==='envers'?'remets son jeton à l’endroit':'retire <b>'+nm(x)+'</b>'}));
+    M.filter(x=>!isR(x)).forEach(x=>o.push({k:'>'+x,i:i,t:nm(x)==='linceul'?'pose un <b>linceul</b> sur son jeton':nm(x)==='envers'?'mets son jeton à l’envers (maléfique)':'pose <b>'+nm(x)+'</b>'}))});
+  return o;
+}
+const glist=l=>l.map(x=>'<button class="tick" data-a="gdo" data-v="'+esc(x.k)+'"><i></i><span>'+N(x.i)+' : '+x.t+'</span></button>').join('');
+const plur=(n,t)=>n+' '+t+(n>1?'s':'');
+function gbox(){const l=gtasks();return !OP.solo?'':l.length?'<div class="b gr">'+ico('secret-book')+'<div><em>Mets ton Grimoire à jour, '+plur(l.length,'geste')+'</em><p class="gp">Profite de la discussion. Touche chaque ligne une fois faite.</p>'+glist(l)+btn('gall','Tout est fait')+'</div></div>':'<div class="b gr ok">'+ico('secret-book')+'<div><em>Ton Grimoire est à jour</em>Rien à poser ni à retirer. '+btn('tab','Vérifier','grim')+'</div></div>'}
+const gbtn=()=>{const n=OP.solo?gtasks().length:0;return n?'<button class="gmini" data-a="tab" data-v="grim">'+ico('secret-book')+'<span>Grimoire : '+plur(n,'geste')+' en attente. Rien d’urgent, l’iPad s’en souvient.</span></button>':''};
+function gpage(){const l=gtasks(),now=gstate();return '<h1>Ton Grimoire réel</h1>'+(l.length?'<h2>À faire, '+plur(l.length,'geste')+'</h2>'+glist(l)+btn('gall','Tout est fait'):'<p class="lead" style="margin-top:10px">Tout est à jour.</p>')+
+  '<h2>À quoi il doit ressembler</h2><p style="color:var(--soft)">Pour vérifier d’un coup d’œil, dans l’ordre des places.</p><div class="log">'+idx().filter(i=>P(i).role).map(i=>{const x=P(i),ex=now.filter(y=>+y.split('|')[0]===i).map(y=>y.split('|')[1]).filter(y=>y.indexOf('role:')<0).map(y=>y==='linceul'?'linceul':y==='envers'?'à l’envers':y);
+  return '<div>'+ico(R[x.fake||x.role].i)+'<span>'+(i+1)+'. '+N(i)+', '+R[x.fake||x.role].n+(ex.length?' : <b>'+ex.join(', ')+'</b>':'')+'</span></div>'}).join('')+'</div>'}
 
 /* ---------- Village (cercle) ---------- */
 /* La disposition de la pièce est gardée à part : elle resservira aux prochaines parties */
@@ -682,7 +715,7 @@ function village(){
   if(ui.move)return '<h1>Bouge les joueurs</h1><p class="lead">Suis les petits groupes au doigt. Chacun retrouve sa place tout seul à la nuit tombée.</p>'+ring({edit:true})+'<div class="row mid2">'+btn('home2','Tout le monde à sa place')+btn('move','Terminé',undefined,'go')+'</div>';
   return '<div class="stat"><div><b class="got">'+alive().length+'</b>en vie</div><div><b class="got">'+dead.length+'</b>mort'+(dead.length>1?'s':'')+'</div><div><b class="got">'+gh.length+'</b>vote'+(gh.length>1?'s':'')+' de mort</div><div><b class="got">'+need()+'</b>voix pour exécuter</div></div>'+
   ring({links:ui.roles?(m==='all'?pw:m==='now'?pw.filter(e=>e.n===S.night):[]):[]})+
-  '<div class="row mid2">'+btn('move','Bouger les joueurs')+btn('eye',ui.roles?'Masquer les rôles':'Voir les rôles')+'</div>'+
+  '<div class="row mid2">'+btn('move','Bouger les joueurs')+(ui.roles&&live?btn('tab','Mon Grimoire réel'+(OP.solo&&gtasks().length?' ('+gtasks().length+')':''),'grim'):'')+btn('eye',ui.roles?'Masquer les rôles':'Voir les rôles')+'</div>'+
   (ui.roles?'<h2>Qui agit sur qui</h2><div class="row">'+[['now','Cette nuit et ce jour'],['all','Toute la partie'],['no','Sans flèches']].map(x=>btn('links',x[1],x[0],m===x[0]?'go':'')).join('')+'</div>'+
   (Object.keys(key).length?'<h2>En ce moment</h2><div class="log">'+Object.keys(key).map(k=>'<div>'+ico(key[k][0][0])+'<span>'+k+' : '+key[k][1].join(', ')+'</span></div>').join('')+'</div>':'')+
   '<h2>Le journal</h2>'+journal(log):'')+
@@ -776,7 +809,7 @@ function render(top){
   const A=$('#app');
   if(S.phase==='home'&&ui.tab==='main'){A.innerHTML=home();last='home';return}
   let v,title='',strip='';
-  if(ui.tab==='help')v={html:help()};else if(ui.tab==='village')v={html:ui.sheet!=null?sheet():village()};else{v=V[S.phase]();title=v.title?'<h1 style="margin-bottom:14px">'+v.title+'</h1>':'';if(LIVE.indexOf(S.phase)>=0){v.html=dress(v.html);const o=mode(v.html);strip='<div class="mode '+o[0]+'">'+ico(o[1])+'<b>'+o[2]+'</b><span>'+o[3]+'</span></div>'}}
+  if(ui.tab==='help')v={html:help()};else if(ui.tab==='grim')v={html:gpage()};else if(ui.tab==='village')v={html:ui.sheet!=null?sheet():village()};else{v=V[S.phase]();title=v.title?'<h1 style="margin-bottom:14px">'+v.title+'</h1>':'';if(LIVE.indexOf(S.phase)>=0){v.html=dress(v.html);const o=mode(v.html);strip='<div class="mode '+o[0]+'">'+ico(o[1])+'<b>'+o[2]+'</b><span>'+o[3]+'</span></div>'}}
   const id=ui.tab+S.phase+S.step+(S.day.st||'')+(ui.sheet!=null?ui.sheet:'')+S.night+(ui.help||'')+(S.phase==='rules'?S.rp||0:''),m=$('main'),same=last===id,y=m&&!top&&same?m.scrollTop:0,sx=$('.strip')?$('.strip').scrollLeft:0;last=id;
   const h=S.phase==='home'?['clock-tower','Aide']:head(),play=S.phase==='night'||S.phase==='day';
   A.innerHTML='<header class="top"><div class="got">'+ico(h[0])+h[1]+(play?'<small>'+alive().length+' en vie</small>':'')+'</div>'+(ui.tab==='main'?(play?'<button data-a="tab" data-v="village">Village</button>':'')+'<button data-a="tab" data-v="help">Aide</button><button data-a="hide">Cacher</button>':'')+'</header>'+strip+'<main><div class="in">'+title+v.html+'</div></main>'+
@@ -805,7 +838,7 @@ function next(){const p=S.phase,d=S.day;
   else if(p==='map'){RM.s=seats();saveRoom();S.phase='hub'}
   else if(p==='hub')S.phase='rules';else if(p==='rules'){if((S.rp||0)<intro().length-1)S.rp=(S.rp||0)+1;else{S.rp=0;S.phase='deal'}}
   else if(p==='deal'){if(S.oath!=null)S.oath=null;else if(S.draw&&S.players.some(x=>!x.role)){S.deck=S.deck||shuf(bag());ui.show={q:'deck'}}else if(S.players.some(x=>!x.role))S.pick=true;else{prep();S.phase='prep'}}
-  else if(p==='prep')startNight();
+  else if(p==='prep'){S.gs=gdone();startNight()}
   else if(p==='night')leaveStep();
   else if(p==='day'){const s=d.st;
     if(s==='nrules'){S.nomOk=true;d.st='nom'}
@@ -857,6 +890,7 @@ const acts={
   bureau:v=>{S.bureau=+v},thief:v=>{S.thief=+v},tsel:v=>{const k=S.trav.indexOf(v);k<0?S.trav.push(v):S.trav.splice(k,1)},align:v=>{const p=P(+v);p.al=p.al==='evil'?'good':'evil';if(S.herring===+v)S.herring=null},
   no:()=>{const k=S.step;ui.show=null;if(k==='poisoner')S.poison=null;else if(k==='monk')S.monk=null;else if(k==='bureaucrat')S.bureau=null;else if(k==='thief')S.thief=null;else if(k==='fortuneteller')S.d.p=[];else{if(k==='butler')S.master=null;S.d={}}},
   drawm:v=>{S.draw=!!v;S.deck=null},card:v=>{const i=S.players.findIndex(p=>!p.role),x=S.deck.splice(+v,1)[0];put(P(i),x);S.oath=i;ui.show={q:'card:'+x,i:0}},
+  gdo:k=>{const a=k.split('>'),g=gdone().slice();if(a[0]){const q=g.indexOf(a[0]);if(q>=0)g.splice(q,1)}if(a[1])g.push(a[1]);S.gs=g},gall:()=>{S.gs=gstate()},
   srec:()=>{S.day.hit=true;S.day.rec=false;kill(S.day.who)},
   fdead:v=>{const p=P(+v);p.dead=!p.dead;p.ghost=p.dead},fghost:v=>{P(+v).ghost=!P(+v).ghost},fpois:v=>{S.poison=S.poison===+v?null:+v}
 };
