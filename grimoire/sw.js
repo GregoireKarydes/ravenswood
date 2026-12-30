@@ -1,5 +1,5 @@
 // Garde la page en mémoire pour qu'elle s'ouvre sans Wi-Fi
-const C='grimoire-9';
+const C='grimoire-11';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./'])).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(self.clients.claim())});
 self.addEventListener('fetch',e=>{if(e.request.mode!=='navigate')return;
